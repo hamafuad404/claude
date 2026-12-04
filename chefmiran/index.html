@@ -109,9 +109,9 @@ canvas#maze{width:min(100%,400px);border-radius:16px;box-shadow:0 0 0 4px var(--
   <p class="lead">تا خواردنەکەت ئامادە دەبێت، یارییەک هەڵبژێرە و کاتێکی خۆش بەسەر ببە! 🎄</p>
   <div class="games">
     <button class="gcard" type="button" data-go="quiz"><span class="n">١</span><span class="ic">🧠</span><b>پرسیار و وەڵام</b><small>٥ پرسیاری نوێ لە هەر جارێکدا</small><span class="best" id="b-quiz"></span></button>
-    <button class="gcard" type="button" data-go="puzzle"><span class="n">٢</span><span class="ic">🧩</span><b>پازڵ</b><small>پارچەکان ڕێک بخەرەوە</small><span class="best" id="b-puzzle"></span></button>
+    <button class="gcard" type="button" data-go="puzzle"><span class="n">٢</span><span class="ic">🧩</span><b>پەزڵ</b><small>پارچەکان ڕێک بخەرەوە</small><span class="best" id="b-puzzle"></span></button>
     <button class="gcard" type="button" data-go="sea"><span class="n">٣</span><span class="ic">🦐</span><b>ئەمە چییە؟</b><small>ناوی خواردنە دەریاییەکان بزانە</small><span class="best" id="b-sea"></span></button>
-    <button class="gcard" type="button" data-go="maze"><span class="n">٤</span><span class="ic">🦈</span><b>ڕێگای شێف میران</b><small>ڕێگای دروست بدۆزەوە، ئاگای لە قرش بێت!</small><span class="best" id="b-maze"></span></button>
+    <button class="gcard" type="button" data-go="maze"><span class="n">٤</span><span class="ic">🦈</span><b>ڕێگای شێف میران</b><small>ڕێگای دروست بدۆزەوە، وریابە قرشەکە نەتخوات!</small><span class="best" id="b-maze"></span></button>
   </div>
   <p class="foot">کریسمس و سەری ساڵتان پیرۆز · چێشتخانەی شێف میران</p>
 </section>
@@ -162,7 +162,7 @@ canvas#maze{width:min(100%,400px);border-radius:16px;box-shadow:0 0 0 4px var(--
   </div>
   <div style="display:flex;gap:10px;width:min(100%,400px)">
     <button class="btn ghost" id="pzpeek" type="button" style="flex:1">👁 وێنەکە ببینە</button>
-    <button class="btn" id="pznew" type="button" style="flex:1">پازڵی نوێ</button>
+    <button class="btn" id="pznew" type="button" style="flex:1">پەزڵی نوێ</button>
   </div>
 </section>
 
@@ -319,8 +319,8 @@ function pzWin(){
   board.classList.add('won'); if(!best.puzzle||pzMoves<best.puzzle){ best.puzzle=pzMoves; save('cm_best',best); }
   boom(); setTimeout(boom,400); rain(180); jingle();
   const s=Math.floor((Date.now()-pzStart)/1000);
-  openOv(`<div class="emo">🧩</div><div class="rtitle">ئافەرین! تەواو بوو</div><p class="rtext">بە ${kd(pzMoves)} جووڵە و ${kd(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))} خولەک پازڵەکەت ڕێک خستەوە.</p>
-    <button class="btn" id="ov1">پازڵی نوێ</button><button class="btn ghost" id="ov2">گەڕانەوە بۆ یارییەکان</button>`,
+  openOv(`<div class="emo">🧩</div><div class="rtitle">ئافەرین! تەواو بوو</div><p class="rtext">بە ${kd(pzMoves)} جووڵە و ${kd(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))} خولەک پەزڵەکەت ڕێک خستەوە.</p>
+    <button class="btn" id="ov1">پەزڵی نوێ</button><button class="btn ghost" id="ov2">گەڕانەوە بۆ یارییەکان</button>`,
     {ov1:()=>{closeOv(); if(pzN<5){ pzN++; $('pzlevel').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n===pzN)); } newPuzzle(true);}, ov2:()=>{closeOv(); show('s-home');}});
 }
 
