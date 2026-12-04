@@ -36,6 +36,9 @@ h1 em{font-style:normal;color:var(--gold2)}
 .gcard b{font-family:"Noto Kufi Arabic",sans-serif;font-size:15px;line-height:1.5}
 .gcard small{font-size:11.5px;color:var(--muted);line-height:1.5}
 .gcard .best{font-size:11px;font-weight:800;color:var(--gold2);background:rgba(232,184,74,.14);border-radius:99px;padding:2px 9px}
+.gcard.won{border-color:#6fd18a;background:linear-gradient(160deg,rgba(63,164,90,.38),rgba(63,164,90,.14));box-shadow:0 0 0 2px rgba(111,209,138,.35)}
+.gcard.won .ic{background:linear-gradient(135deg,#5cc27a,#2f8a48);box-shadow:0 8px 18px rgba(63,164,90,.45)}
+.gcard.won .best{color:#0d2e16;background:#6fd18a}
 .gcard .n{position:absolute;top:8px;right:10px;font:900 13px "Noto Kufi Arabic",sans-serif;color:rgba(252,244,230,.45)}
 .foot{margin-top:auto;padding-top:16px;font-size:12px;color:var(--muted)}
 .top{width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:24px;gap:8px}
@@ -197,11 +200,13 @@ let best=load('cm_best',{});
 function show(id){ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id)); scrollTo(0,0); if(id==='s-home') home(); }
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{ stopAll(); show('s-home'); });
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ audio(); ({quiz:startQuiz,puzzle:startPuzzle,sea:startSea,maze:startMaze})[b.dataset.go](); });
+function markWon(g){ best.won=best.won||{}; best.won[g]=true; save('cm_best',best); }
 function home(){
   $('b-quiz').textContent = best.quiz!=null ? `باشترین: ${kd(best.quiz)} لە ٥` : 'یاریی نوێ';
   $('b-puzzle').textContent = best.puzzle ? `باشترین: ${kd(best.puzzle)} جووڵە` : 'یاریی نوێ';
   $('b-sea').textContent = best.sea!=null ? `باشترین: ${kd(best.sea)} لە ٨` : 'یاریی نوێ';
   $('b-maze').textContent = best.maze ? `گەیشتن: ${kd(best.maze)} جار` : 'یاریی نوێ';
+  const W=best.won||{}; ['quiz','puzzle','sea','maze'].forEach(g=>{ const c=document.querySelector(`[data-go=${g}]`); c.classList.toggle('won',!!W[g]); if(W[g]) $('b-'+g).textContent='✓ ئەم یارییەت بردەوە'; });
 }
 function stopAll(){ clearInterval(qTimer); clearInterval(pzTimer); mzRun=false; closeOv(); }
 
@@ -246,7 +251,7 @@ function qFinish(){
   const t = qScore===5?'هەمووی ڕاست بوو! 🏆':qScore>=3?'ئافەرین! 🎉':'باش بوو، دووبارە هەوڵ بدە!';
   result(`${kd(qScore)}<small> لە ٥</small>`, t, 'هەر جارێک ٥ پرسیاری نوێ دێت — دووبارە یاری بکە!', 'پرسیاری نوێ ⟳', startQuiz,
     qItems.map((it,k)=>`<div class="rv"><span class="m ${qRes[k]?'ok':'bad'}">${qRes[k]?'✓':'✗'}</span><div>${it.q}<br><b>${it.answer}</b></div></div>`).join(''));
-  if(qScore>=3){ boom(); rain(140); jingle(); }
+  if(qScore>=3){ markWon('quiz'); boom(); rain(140); jingle(); }
 }
 
 /* ============ GAME 3: SEAFOOD NAMES ============ */
@@ -273,7 +278,7 @@ function sFinish(){
   const t = sScore===SN?'شارەزای خواردنی دەریاییت! 🏆':sScore>=5?'زۆر باشە! 🦐':'هەوڵێکی تر بدە! 🐟';
   result(`${kd(sScore)}<small> لە ${kd(SN)}</small>`, t, 'ئەم خواردنە دەریاییانە لە شێف میران تاقی بکەرەوە!', 'یاریی نوێ ⟳', startSea,
     sItems.map((it,k)=>`<div class="rv"><span class="m ${sRes[k]?'ok':'bad'}">${sRes[k]?'✓':'✗'}</span><div><b>${it.a.name}</b></div></div>`).join(''));
-  if(sScore>=5){ boom(); rain(140); jingle(); }
+  if(sScore>=5){ markWon('sea'); boom(); rain(140); jingle(); }
 }
 
 /* ============ GAME 2: PUZZLE (tap two tiles to swap) ============ */
@@ -316,7 +321,7 @@ function pzTap(piece){
   pzDraw(false);
 }
 function pzWin(){
-  board.classList.add('won'); if(!best.puzzle||pzMoves<best.puzzle){ best.puzzle=pzMoves; save('cm_best',best); }
+  board.classList.add('won'); markWon('puzzle'); if(!best.puzzle||pzMoves<best.puzzle){ best.puzzle=pzMoves; save('cm_best',best); }
   boom(); setTimeout(boom,400); rain(180); jingle();
   const s=Math.floor((Date.now()-pzStart)/1000);
   openOv(`<div class="emo">🧩</div><div class="rtitle">ئافەرین! تەواو بوو</div><p class="rtext">بە ${kd(pzMoves)} جووڵە و ${kd(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))} خولەک پەزڵەکەت ڕێک خستەوە.</p>
@@ -380,7 +385,7 @@ document.querySelectorAll('.pad button').forEach(b=>{ const d={u:'n',d:'s',l:'w'
 let sw=null; cv.addEventListener('pointerdown',e=>{ audio(); sw={x:e.clientX,y:e.clientY}; cv.setPointerCapture(e.pointerId); });
 cv.addEventListener('pointerup',e=>{ if(!sw) return; const dx=e.clientX-sw.x, dy=e.clientY-sw.y; sw=null; if(Math.max(Math.abs(dx),Math.abs(dy))<18) return; slide(Math.abs(dx)>Math.abs(dy)?(dx>0?'e':'w'):(dy>0?'s':'n')); });
 addEventListener('keydown',e=>{ if(!$('s-maze').classList.contains('on')) return; const d={ArrowUp:'n',ArrowDown:'s',ArrowLeft:'w',ArrowRight:'e'}[e.key]; if(d){ e.preventDefault(); step(d); } });
-function mazeWin(){ best.maze=(best.maze||0)+1; save('cm_best',best); boom(); setTimeout(boom,400); rain(200); jingle();
+function mazeWin(){ best.maze=(best.maze||0)+1; markWon('maze'); boom(); setTimeout(boom,400); rain(200); jingle();
   openOv(`<img class="lg" src="${LOGO}" alt=""><div class="rtitle">گەیشتیتە شێف میران! 🎉</div><p class="rtext">بەخێربێیت! بە ${kd(mzMoves)} جووڵە ڕێگای دروستت دۆزییەوە و لە قرشەکان دەربازت بوو.</p>
   <button class="btn" id="ov1">ڕێگایەکی نوێ</button><button class="btn ghost" id="ov2">گەڕانەوە بۆ یارییەکان</button>`, {ov1:()=>{closeOv(); startMaze();}, ov2:()=>{closeOv(); show('s-home');}}); }
 function mazeLose(){ mzRun=false;
