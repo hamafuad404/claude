@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f2219">
+<title>ڕاوی کۆدەکانی کریسمس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800;900&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pine:#0f2219;--pine2:#16301f;--red:#d8343a;--red2:#e0483f;--gold:#e8b84a;--gold2:#f6d27a;--cream:#fcf1e0;--ok:#3fa45a;--ok2:#6fd18a;--muted:rgba(252,241,224,.7);--line:rgba(252,241,224,.16)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--pine);color:var(--cream);font-family:"Noto Sans Arabic",Tahoma,sans-serif;overflow-x:hidden}
+body{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:max(14px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(90% 50% at 50% 0%,#24543a 0%,transparent 70%),linear-gradient(180deg,#123024 0%,#0a1a12 100%)}
+#snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#snow{z-index:1}#fx{z-index:60}
+.lights{position:fixed;top:0;left:0;right:0;height:26px;z-index:3;pointer-events:none;display:flex;justify-content:space-around;padding:0 6px}
+.lights i{width:8px;height:12px;border-radius:50%;margin-top:9px;animation:tw 1.6s ease-in-out infinite;box-shadow:0 0 10px currentColor}
+.lights i:nth-child(4n+1){color:#ff5a4f;background:#ff5a4f}.lights i:nth-child(4n+2){color:#ffd166;background:#ffd166;animation-delay:.4s}.lights i:nth-child(4n+3){color:#7bdc8f;background:#7bdc8f;animation-delay:.8s}.lights i:nth-child(4n){color:#7cc4ff;background:#7cc4ff;animation-delay:1.2s}
+@keyframes tw{50%{opacity:.35}}
+.wrap{position:relative;z-index:2;width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.badge{margin-top:30px;font-size:64px;line-height:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.4));animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+h1{font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:clamp(26px,8vw,34px);line-height:1.45;margin-top:10px}
+h1 em{font-style:normal;color:var(--gold2)}
+.lead{margin-top:6px;color:var(--muted);font-size:14.5px;line-height:1.85;max-width:360px}
+.progress{width:100%;margin-top:18px;display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:10px;border-radius:99px;background:rgba(252,241,224,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--ok2));transition:width .5s ease}
+.pct{font:800 14px "Noto Kufi Arabic",sans-serif;color:var(--gold2);white-space:nowrap}
+.codes{width:100%;display:grid;gap:12px;margin-top:16px}
+.code{position:relative;display:flex;align-items:center;gap:12px;padding:14px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1.5px solid rgba(232,184,74,.4);transition:background .3s,border-color .3s}
+.code.done{background:linear-gradient(160deg,rgba(63,164,90,.35),rgba(63,164,90,.12));border-color:var(--ok2)}
+.code.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.tick{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font:900 22px "Noto Kufi Arabic",sans-serif;background:rgba(0,0,0,.25);border:2px dashed rgba(252,241,224,.35);color:var(--muted)}
+.code.done .tick{background:var(--ok2);border:0;color:#0d2e16;font-size:28px;animation:pop .4s ease}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:none}}
+.body{flex:1;min-width:0;text-align:right}
+.label{font:800 15px "Noto Kufi Arabic",sans-serif;line-height:1.6}
+.row{display:flex;gap:8px;margin-top:6px}
+.row input{flex:1;min-width:0;width:100%;height:48px;border-radius:14px;border:2px solid rgba(252,241,224,.25);background:rgba(0,0,0,.28);color:var(--cream);text-align:center;font:800 24px "Noto Sans Arabic",monospace;letter-spacing:10px;direction:ltr;outline:none}
+.row input:focus{border-color:var(--gold)}
+.row input::placeholder{color:rgba(252,241,224,.25);letter-spacing:10px}
+.row button{flex:none;height:48px;padding:0 16px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#5b1612;font:800 15px "Noto Sans Arabic",sans-serif;cursor:pointer}
+.row button:active{transform:scale(.96)}
+.msg{min-height:22px;margin-top:6px;font-size:13px;font-weight:700}
+.msg.bad{color:#ff9a90}.msg.ok{color:var(--ok2)}
+.code.done .row{display:none}
+.found{display:none;margin-top:4px;font:800 22px "Noto Sans Arabic",monospace;letter-spacing:6px;direction:ltr;text-align:right;color:var(--ok2)}
+.code.done .found{display:block}
+.hint{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.8}
+.winbtn{display:none;width:100%;margin-top:16px;border:0;border-radius:18px;padding:15px;font:800 16px "Noto Sans Arabic",sans-serif;color:#5b1612;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 0 3px rgba(246,210,122,.35),0 14px 30px -10px rgba(232,184,74,.8);cursor:pointer;animation:pulse 1.6s ease-in-out infinite}
+.winbtn.on{display:block}@keyframes pulse{50%{transform:scale(1.03)}}
+.foot{margin-top:auto;padding-top:22px;font-size:12px;color:var(--muted)}
+.overlay{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,14,9,.8)}
+.overlay.on{display:flex}
+.card{width:100%;max-width:380px;background:linear-gradient(170deg,#1d4a30,#0f2219);border:2px solid var(--gold);border-radius:26px;padding:24px 18px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.6);animation:pop .45s ease}
+.card .emo{font-size:70px;line-height:1.15}
+.card h2{font-family:"Noto Kufi Arabic",sans-serif;font-weight:900;font-size:clamp(24px,7.5vw,30px);line-height:1.5;margin-top:4px}
+.card h2 em{font-style:normal;color:var(--gold2)}
+.card p{margin-top:6px;color:var(--muted);font-size:14.5px;line-height:1.85}
+.card p b{color:var(--cream)}
+.ticket{margin-top:12px;border:2px dashed var(--gold);border-radius:16px;padding:10px;font-size:13px;line-height:1.9;background:rgba(0,0,0,.2)}
+.ticket b{color:var(--gold2);font-size:16px;letter-spacing:1px}
+.ticket .ck{display:flex;justify-content:center;gap:8px;margin-top:4px;direction:ltr}
+.ticket .ck span{background:var(--ok2);color:#0d2e16;border-radius:8px;padding:1px 8px;font-weight:800}
+.card .btn{width:100%;margin-top:14px;border:0;border-radius:16px;padding:14px;font:800 15px "Noto Sans Arabic",sans-serif;color:#5b1612;background:linear-gradient(135deg,var(--gold2),var(--gold));cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+  <div class="badge">🎁</div>
+  <h1>ڕاوی <em>کۆدەکانی</em> کریسمس</h1>
+  <p class="lead">٣ پەڕەی کۆد لە شوێنێکی ئەم جێگایەدا شاردراونەتەوە. بیاندۆزەرەوە، هەر کۆدێکی ٤ ژمارەیی لێرە بنووسە و خەڵاتەکەت وەربگرە! 🎄</p>
+
+  <div class="progress"><div class="bar"><i id="bar"></i></div><div class="pct" id="pct">٠ لە ٣</div></div>
+
+  <div class="codes" id="codes"></div>
+
+  <button class="winbtn" id="winbtn" type="button">🏆 خەڵاتەکەت — کرتە بکە بۆ پیشاندان</button>
+  <p class="hint">هەر کۆدێک لە پەڕەیەکی A4 دایە کە ژمارەکەی لەسەرە (کۆدی ١، ٢، ٣). دەتوانیت بە هەر ڕیزبەندییەک بیاندۆزیتەوە.</p>
+  <p class="foot">کریسمس و سەری ساڵتان پیرۆز ✨</p>
+</div>
+
+<div class="overlay" id="ov"><div class="card" id="card"></div></div>
+<canvas id="fx"></canvas>
+
+<script>
+(function(){
+// Codes are stored as hashes, so they can't simply be read from the page source.
+// To change a code, run hash('zak-XXXX') in the browser console and paste the number here.
+const CODES=[
+  {n:'١', h:3147473426},
+  {n:'٢', h:148984172},
+  {n:'٣', h:3164251045},
+];
+const STORE='xmas_hunt_v1';
+const $=id=>document.getElementById(id);
+const kd=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const toLatin=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
+function hash(s){ let h=2166136261>>>0; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619)>>>0; } return h; }
+window.hash=hash;
+const load=()=>{ try{ return JSON.parse(localStorage.getItem(STORE)||'null')||{found:[null,null,null]}; }catch(e){ return {found:[null,null,null]}; } };
+const save=()=>{ try{ localStorage.setItem(STORE,JSON.stringify(st)); }catch(e){} };
+let st=load();
+
+// build the three boxes
+$('codes').innerHTML=CODES.map((c,i)=>`
+  <div class="code" id="c${i}">
+    <div class="tick" id="t${i}">${c.n}</div>
+    <div class="body">
+      <div class="label">کۆدی ${c.n}</div>
+      <div class="row"><input id="in${i}" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="کۆدی ${c.n}"><button type="button" id="b${i}">پشکنین</button></div>
+      <div class="found" id="f${i}"></div>
+      <div class="msg" id="m${i}"></div>
+    </div>
+  </div>`).join('');
+CODES.forEach((c,i)=>{
+  const inp=$('in'+i);
+  inp.addEventListener('input',()=>{ const v=toLatin(inp.value).slice(0,4); if(inp.value!==v) inp.value=v; $('m'+i).textContent=''; if(v.length===4) check(i); });
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter') check(i); });
+  $('b'+i).onclick=()=>check(i);
+});
+
+function paint(){
+  let n=0;
+  CODES.forEach((c,i)=>{ const done=!!st.found[i]; if(done) n++;
+    $('c'+i).classList.toggle('done',done); $('t'+i).textContent=done?'✓':c.n; if(done) $('f'+i).textContent=st.found[i]; });
+  $('bar').style.width=(n/3*100)+'%'; $('pct').textContent=kd(n)+' لە ٣';
+  $('winbtn').classList.toggle('on',n===3);
+  return n;
+}
+function check(i){
+  audio(); const inp=$('in'+i), v=toLatin(inp.value), m=$('m'+i);
+  if(v.length!==4){ m.className='msg bad'; m.textContent='کۆدەکە دەبێت ٤ ژمارە بێت.'; shake(i); return; }
+  if(hash('zak-'+v)===CODES[i].h){
+    st.found[i]=v; save(); m.className='msg ok'; m.textContent='';
+    good(); const r=$('c'+i).getBoundingClientRect(); boom(r.left+40,r.top+r.height/2,40);
+    inp.blur();
+    if(paint()===3){ if(!st.win){ st.win={id:'XM-'+Math.random().toString(36).slice(2,7).toUpperCase(),at:Date.now()}; save(); } setTimeout(showWin,600); }
+  } else {
+    bad(); shake(i); m.className='msg bad'; m.textContent='هەڵەیە، دووبارە هەوڵ بدەرەوە ❌'; inp.select();
+  }
+}
+function shake(i){ const el=$('c'+i); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); if(navigator.vibrate) navigator.vibrate(120); }
+
+function showWin(){
+  const w=st.win, d=new Date(w.at);
+  const ds=kd(d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' · '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'));
+  $('card').innerHTML=`<div class="emo">🏆</div><h2>پیرۆزە! <em>بردتەوە!</em></h2>
+    <p>هەر ٣ کۆدەکەت دۆزییەوە 🎉<br><b>سکرینشۆتی ئەم پەڕەیە بگرە و پیشانی گۆشەی زاک ئەیجنسی (Zak Agency) بدە.</b></p>
+    <div class="ticket">ژمارەی بردنەوە: <b dir="ltr">${w.id}</b><br>${ds}<div class="ck"><span>✓ ${st.found[0]}</span><span>✓ ${st.found[1]}</span><span>✓ ${st.found[2]}</span></div></div>
+    <button class="btn" id="close" type="button">باشە</button>`;
+  $('ov').classList.add('on'); $('close').onclick=()=>$('ov').classList.remove('on');
+  boom(); setTimeout(()=>boom(innerWidth*.25,innerHeight*.3,90),300); setTimeout(()=>boom(innerWidth*.75,innerHeight*.3,90),600); rain(260); jingle();
+}
+$('winbtn').onclick=()=>{ audio(); showWin(); };
+
+/* snow + confetti */
+const sc=$('snow'), sx=sc.getContext('2d'), fx=$('fx'), fc=fx.getContext('2d'); let flakes=[], parts=[];
+function size(){ const d=Math.min(devicePixelRatio||1,2); for(const [c,x] of [[sc,sx],[fx,fc]]){ c.width=innerWidth*d; c.height=innerHeight*d; x.setTransform(d,0,0,d,0,0); }
+  flakes=Array.from({length:Math.round(innerWidth*innerHeight/7000)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.6+Math.random()*2.2,v:.25+Math.random()*.7,s:Math.random()*6})); }
+addEventListener('resize',size);
+const PAL=['#e8b84a','#f6d27a','#e0483f','#fcf1e0','#3fa45a','#7cc4ff'];
+function star(c,x,y,R,r){ c.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, rad=i%2?r:R; c.lineTo(x+rad*Math.cos(a),y+rad*Math.sin(a)); } c.closePath(); }
+function boom(x,y,n){ x=x??innerWidth/2; y=y??innerHeight*.4; n=n||130; for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, s=4+Math.random()*9; parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-4,w:6+Math.random()*7,h:4+Math.random()*5,rot:Math.random()*6,vr:(Math.random()-.5)*.4,c:PAL[i%PAL.length],life:1,st:i%3===0}); } }
+function rain(n){ for(let i=0;i<n;i++) setTimeout(()=>parts.push({x:Math.random()*innerWidth,y:-20,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,w:6+Math.random()*6,h:4+Math.random()*4,rot:Math.random()*6,vr:(Math.random()-.5)*.3,c:PAL[i%PAL.length],life:1.6,st:i%4===0}),i*12); }
+function loop(){ sx.clearRect(0,0,innerWidth,innerHeight); sx.fillStyle='rgba(255,255,255,.75)';
+  for(const f of flakes){ f.y+=f.v; f.x+=Math.sin(performance.now()/1500+f.s)*.25; if(f.y>innerHeight+4){f.y=-4;f.x=Math.random()*innerWidth;} sx.globalAlpha=.3+f.r*.2; sx.beginPath(); sx.arc(f.x,f.y,f.r,0,7); sx.fill(); }
+  sx.globalAlpha=1; fc.clearRect(0,0,innerWidth,innerHeight); parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);
+  for(const p of parts){ p.vy+=.22; p.vx*=.985; p.vy*=.985; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life-=.006; fc.save(); fc.globalAlpha=Math.min(1,p.life); fc.translate(p.x,p.y); fc.rotate(p.rot); fc.fillStyle=p.c; if(p.st){ star(fc,0,0,p.w*.75,p.w*.32); fc.fill(); } else { fc.scale(1,Math.cos(p.rot*2)); fc.fillRect(-p.w/2,-p.h/2,p.w,p.h); } fc.restore(); }
+  requestAnimationFrame(loop); }
+
+/* sounds */
+let ac=null; function audio(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){} return ac; }
+function tone(f,d,dur=.25,type='sine',v=.12){ const a=audio(); if(!a) return; const t=a.currentTime+d, o=a.createOscillator(), g=a.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+dur); o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+.02); }
+function bell(f,d){ tone(f,d,.6,'sine',.14); tone(f*2.76,d,.22,'sine',.04); }
+function good(){ [784,988,1319].forEach((f,i)=>bell(f,i*.08)); }
+function bad(){ const a=audio(); if(!a) return; const o=a.createOscillator(), g=a.createGain(); o.type='triangle'; o.frequency.setValueAtTime(220,a.currentTime); o.frequency.exponentialRampToValueAtTime(130,a.currentTime+.35); g.gain.setValueAtTime(.14,a.currentTime); g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.4); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime+.42); }
+function jingle(){ [659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((f,i)=>{ if(f) bell(f,i*.16); }); }
+
+size(); loop(); paint();
+})();
+</script>
+</body>
+</html>
