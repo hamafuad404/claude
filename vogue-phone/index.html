@@ -68,6 +68,24 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
 .seg button{border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:var(--cream);border-radius:99px;padding:8px 14px;font:700 13px "Noto Sans Arabic";cursor:pointer;min-height:40px}
 .seg button.on{background:var(--gold);color:#5b1612;border-color:var(--gold)}
 .bar{width:min(100%,400px);display:flex;justify-content:space-between;margin-top:10px;font-size:13.5px;color:var(--muted);font-weight:700}.bar b{color:var(--gold2)}
+.sect{width:100%;margin-top:22px;display:flex;align-items:center;gap:10px;font:900 16px "Noto Kufi Arabic";color:var(--gold2)}.sect::before,.sect::after{content:"";flex:1;height:1px;background:rgba(232,184,74,.4)}
+.gc.adult .ic{background:linear-gradient(135deg,#2c4a7a,#16263b);box-shadow:0 8px 18px rgba(0,0,0,.4);border:1.5px solid var(--gold)}
+.dots{width:100%;display:flex;gap:4px;margin-top:10px}.dots i{flex:1;height:6px;border-radius:9px;background:rgba(252,241,224,.15)}.dots i.cur{background:var(--gold)}.dots i.ok{background:var(--ok)}.dots i.bad{background:#e0483f}
+.timer{width:100%;height:7px;border-radius:9px;background:rgba(252,241,224,.12);overflow:hidden;margin-top:8px}.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--red2))}
+.qcard{width:100%;margin-top:10px;background:var(--cream);color:#2c2420;border-radius:22px;padding:18px 16px;font:700 clamp(16px,4.8vw,19px) "Noto Kufi Arabic";line-height:1.8}
+.opts{width:100%;display:grid;gap:9px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;border:1.5px solid rgba(252,241,224,.2);background:rgba(255,255,255,.07);color:var(--cream);border-radius:16px;padding:11px 14px;font:700 15.5px "Noto Sans Arabic";cursor:pointer;min-height:52px}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(232,184,74,.2);color:var(--gold2);font-weight:800}
+.opt.ok{background:rgba(63,164,90,.3);border-color:var(--ok)}.opt.bad{background:rgba(224,72,63,.25);border-color:#f07a70}.opt.dim{opacity:.45}
+.bells{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(100%,360px);margin-top:16px}
+.bell{aspect-ratio:1;border-radius:28px;border:0;font-size:64px;cursor:pointer;opacity:.55;transition:opacity .12s,transform .12s,box-shadow .12s;box-shadow:inset 0 -8px 0 rgba(0,0,0,.2)}
+.bell.lit{opacity:1;transform:scale(1.06);box-shadow:0 0 30px currentColor,inset 0 -8px 0 rgba(0,0,0,.2)}
+.b0{background:#d8343a;color:#ff7a70}.b1{background:#1f8a4c;color:#6fd18a}.b2{background:#e8b84a;color:#f6d27a}.b3{background:#3d7fd8;color:#7cc4ff}
+.smsg{margin-top:12px;font:900 20px "Noto Kufi Arabic";color:var(--gold2);min-height:36px}
+.g48{position:relative;width:min(100%,400px);aspect-ratio:1;margin-top:12px;background:rgba(0,0,0,.3);border-radius:18px;padding:8px;box-shadow:0 0 0 3px var(--gold);touch-action:none;direction:ltr}
+.g48 .cell{position:absolute;border-radius:12px;background:rgba(255,255,255,.07)}
+.g48 .tl{position:absolute;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:900 18px "Noto Sans Arabic";transition:left .11s,top .11s;line-height:1.05;color:#2c2420}
+.g48 .tl span{font-size:28px}.g48 .tl.new{animation:pop .2s}.g48 .tl.merged{animation:pop .22s}
 /* overlay */
 .ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,20,.78)}.ov.on{display:flex}
 .card{width:100%;max-width:380px;background:linear-gradient(170deg,#1d3354,#0e1a2b);border:2px solid var(--gold);border-radius:24px;padding:22px 18px;text-align:center;animation:in .3s}
@@ -89,7 +107,38 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
     <button class="gc" data-go="tower"><span class="ic">🎁</span><b>تاوەری دیارییەکان</b><small>دیارییەکان لەسەر یەک دابنێ — بەرزترین تاوەر!</small><span class="best" id="b-tower"></span></button>
     <button class="gc" data-go="puz"><span class="ic">🧩</span><b>پەزڵی کریسمس</b><small>پارچەکان ڕێک بخەرەوە</small><span class="best" id="b-puz"></span></button>
   </div>
+  <div class="sect">بۆ گەورەکان</div>
+  <div class="games">
+    <button class="gc adult" data-go="trivia"><span class="ic">🧠</span><b>پرسیارەکانی کریسمس</b><small>١٠ پرسیاری قورس — ١٥ چرکە بۆ هەر پرسیارێک</small><span class="best" id="b-trivia"></span></button>
+    <button class="gc adult" data-go="simon"><span class="ic">🔔</span><b>زەنگەکان لەبیر بکە</b><small>ڕیزبەندیی زەنگەکان دووبارە بکەرەوە</small><span class="best" id="b-simon"></span></button>
+    <button class="gc adult" data-go="g48" style="grid-column:1/-1;min-height:130px"><span class="ic">🎄</span><b>٢٠٤٨ی کریسمس</b><small>خانە وەک یەکەکان تێکەڵ بکە تا دەگەیتە دارەکەی ٢٠٤٨</small><span class="best" id="b-g48"></span></button>
+  </div>
   <p class="foot">کریسمس و سەری ساڵتان پیرۆز · بازاڕی کریسمسی ڤۆگ</p>
+</section>
+
+<section class="scr" id="s-trivia">
+  <div class="top"><button class="back" data-home>→ یارییەکان</button><div class="chip">پرسیاری <span id="qn">١</span> لە ١٠</div></div>
+  <div class="dots" id="qdots"></div><div class="timer"><i id="qbar"></i></div>
+  <div class="qcard" id="qtext"></div><div class="opts" id="qopts"></div>
+  <div style="flex:1;min-height:8px"></div><button class="btn" id="qnext" style="display:none"></button>
+</section>
+
+<section class="scr" id="s-simon">
+  <div class="top"><button class="back" data-home>→ یارییەکان</button><div class="chip" id="sLvl">ئاست ٠</div></div>
+  <div class="t2">زەنگەکان لەبیر بکە</div>
+  <p class="lead" style="font-size:13px">سەیری ئەو زەنگانە بکە کە دەدرەوشێنەوە، پاشان بە هەمان ڕیزبەندی دەستیان لێبدە. هەر ئاستێک زەنگێکی زیاتر!</p>
+  <div class="bells"><button class="bell b0" data-b="0">🔔</button><button class="bell b1" data-b="1">🎄</button><button class="bell b2" data-b="2">⭐</button><button class="bell b3" data-b="3">❄️</button></div>
+  <div class="smsg" id="sMsg"></div>
+  <button class="btn" id="sGo" style="max-width:360px">دەستپێبکە ▶</button>
+</section>
+
+<section class="scr" id="s-g48">
+  <div class="top"><button class="back" data-home>→ یارییەکان</button><div class="chip" id="gScore">خاڵ: ٠</div></div>
+  <div class="t2" style="font-size:20px">٢٠٤٨ی کریسمس</div>
+  <p class="lead" style="font-size:13px">پەنجەت ڕابکێشە بۆ جووڵاندنی هەموو خانەکان. دوو خانەی وەک یەک تێکەڵ دەبن!</p>
+  <div class="g48" id="g48"></div>
+  <div class="bar"><span>باشترین: <b id="gBest">٠</b></span><span>گەورەترین: <b id="gMax">٢</b></span></div>
+  <button class="btn ghost" id="gNew" style="max-width:400px">یاریی نوێ ⟳</button>
 </section>
 
 <section class="scr" id="s-word">
@@ -143,8 +192,8 @@ let stopFns=[];
 function show(id){ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id)); scrollTo(0,0); closeOv(); if(id==='s-home') home(); }
 function stopAll(){ stopFns.forEach(f=>f()); stopFns=[]; }
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{ stopAll(); show('s-home'); });
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ unlock(); ({word:startWord,catch:startCatch,tower:startTower,puz:startPuz})[b.dataset.go](); });
-function home(){ $('b-word').textContent=best.word?`بردنەوە: ${kd(best.word)}`:'یاریی نوێ'; $('b-catch').textContent=best.catch?`باشترین: ${kd(best.catch)}`:'یاریی نوێ'; $('b-tower').textContent=best.tower?`بەرزترین: ${kd(best.tower)}`:'یاریی نوێ'; $('b-puz').textContent=best.puz?`باشترین: ${kd(best.puz)} جووڵە`:'یاریی نوێ'; }
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ unlock(); ({word:startWord,catch:startCatch,tower:startTower,puz:startPuz,trivia:startTrivia,simon:startSimon,g48:start48})[b.dataset.go](); });
+function home(){ $('b-word').textContent=best.word?`بردنەوە: ${kd(best.word)}`:'یاریی نوێ'; $('b-catch').textContent=best.catch?`باشترین: ${kd(best.catch)}`:'یاریی نوێ'; $('b-tower').textContent=best.tower?`بەرزترین: ${kd(best.tower)}`:'یاریی نوێ'; $('b-puz').textContent=best.puz?`باشترین: ${kd(best.puz)} جووڵە`:'یاریی نوێ'; $('b-trivia').textContent=best.trivia!=null?`باشترین: ${kd(best.trivia)} لە ١٠`:'یاریی نوێ'; $('b-simon').textContent=best.simon?`باشترین: ئاستی ${kd(best.simon)}`:'یاریی نوێ'; $('b-g48').textContent=best.g48?`باشترین: ${kd(best.g48)} خاڵ`:'یاریی نوێ'; }
 function openOv(html,h){ $('ovc').innerHTML=html; $('ov').classList.add('on'); for(const k in h){ const el=$(k); if(el) el.onclick=h[k]; } }
 function closeOv(){ $('ov').classList.remove('on'); }
 const resBtns=(again)=>`<button class="btn" id="o1">${again}</button><button class="btn ghost" id="o2">گەڕانەوە بۆ یارییەکان</button>`;
@@ -278,8 +327,68 @@ function pzTap(p){ if(pzWon) return; const slot=pzOrder.indexOf(p); if(pzSel<0){
 function pzWin(){ $('board').classList.add('won'); if(!best.puz||pzMoves<best.puz){ best.puz=pzMoves; save('vg_phone_best',best); } boom(); rain(); sfx.jingle(); const s=Math.floor((Date.now()-pzStart)/1000);
   openOv(`<div class="e">🧩</div><h2>ئافەرین! تەواو بوو</h2><p>بە ${kd(pzMoves)} جووڵە و ${kd(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))} خولەک.</p>${resBtns('پەزڵی نوێ')}`,{o1:()=>{ closeOv(); if(pzN<5){ pzN++; $('pLevel').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n===pzN)); } newPuz(true); },o2:()=>show('s-home')}); }
 
+
+/* ===== 5. ADULT TRIVIA ===== */
+const TQ=[["دارێ کریسمس یەکەمجار لە کام وڵات بووە نەریت؟", ["ئەڵمانیا", "ئیتاڵیا", "ئەمریکا", "ڕووسیا"]], ["کەسایەتیی بابانۆئێل لە سەنت نیکۆلاسەوە هاتووە. ئەو خەڵکی کوێ بوو؟", ["تورکیای ئێستا", "فینلەندا", "بەریتانیا", "کەنەدا"]], ["گۆرانیی «شەوی بێدەنگ» (Silent Night) بە ڕەسەن بە چ زمانێک نووسرا؟", ["ئەڵمانی", "ئینگلیزی", "فەرەنسی", "ئیتاڵی"]], ["لووتی ڕوودۆلفی ئاسک چ ڕەنگێکە؟", ["سوور", "زەرد", "شین", "ڕەش"]], ["لە چیرۆکی کلاسیکیدا، جگە لە ڕوودۆلف، سوارییەکەی بابانۆئێل چەند ئاسکی هەیە؟", ["٨", "٦", "١٠", "١٢"]], ["زۆربەی کڵێسە ئۆرسۆدۆکسەکان کریسمس لە چ ڕۆژێکدا دەگێڕن؟", ["٧ی کانوونی دووەم", "٢٥ی کانوونی یەکەم", "١ی کانوونی دووەم", "٦ی کانوونی یەکەم"]], ["کام وڵات هەموو ساڵێک دارێکی کریسمس بە دیاری دەنێرێت بۆ گۆڕەپانی ترافالگاری لەندەن؟", ["نەرویج", "سوید", "دانیمارک", "ئەڵمانیا"]], ["گوڵی «پۆینسێتیا»ی سووری کریسمس لە بنەڕەتدا لە کوێوە هاتووە؟", ["مەکسیک", "چین", "هۆڵەندا", "میسر"]], ["«Boxing Day» لە کام ڕۆژدایە؟", ["٢٦ی کانوونی یەکەم", "٢٤ی کانوونی یەکەم", "٣١ی کانوونی یەکەم", "١ی کانوونی دووەم"]], ["«Feliz Navidad» بە کام زمانە؟", ["ئیسپانی", "ئیتاڵی", "پورتوگالی", "فەرەنسی"]], ["«Joyeux Noël» بە کام زمانە؟", ["فەرەنسی", "ئیسپانی", "ئەڵمانی", "هۆڵەندی"]], ["پارچە بەفرێک (Snowflake) بە زۆری چەند لای هەیە؟", ["٦", "٥", "٨", "٤"]], ["ساردترین کیشوەری جیهان کامەیە؟", ["ئەنتارکتیکا", "ئاسیا", "ئەورووپا", "ئەمریکای باکوور"]], ["درێژترین شەوی ساڵ لە نیوەی باکووری زەویدا نزیکەی کەیە؟", ["٢١ی کانوونی یەکەم", "٢١ی حوزەیران", "١ی کانوونی دووەم", "٢١ی ئادار"]], ["بەرزترین لووتکەی عێراق و هەرێمی کوردستان کامەیە؟", ["چیخا دار", "هەڵگورد", "پیرەمەگروون", "سەفین"]], ["کێ مۆسیقای باڵێی «فەندەقشکێن» (The Nutcracker)ی داناوە؟", ["چایکۆڤسکی", "مۆزارت", "بیتهۆڤن", "باخ"]], ["کێ ڕۆمانی «سروودێکی کریسمس» (A Christmas Carol)ی نووسیوە؟", ["چارلز دیکنز", "شکسپیر", "مارک تواین", "جەین ئۆستن"]], ["ناوی پیاوە ڕژدەکەی ڕۆمانی «سروودێکی کریسمس» چییە؟", ["سکرووج", "گرینچ", "ئۆلیڤەر", "ڤۆڵدێمۆرت"]], ["دوورگەی کریسمس (Christmas Island) سەر بە کام وڵاتە؟", ["ئوسترالیا", "بەریتانیا", "ئەمریکا", "نیوزیلەندا"]], ["شاری «ڕۆڤانیەمی»، کە بە شاری بابانۆئێل ناسراوە، لە کام وڵاتە؟", ["فینلەندا", "سوید", "نەرویج", "ئایسلەندا"]], ["سلێمانی لە کام ساڵدا دامەزرا؟", ["١٧٨٤", "١٨٨٤", "١٦٨٤", "١٩٢٠"]], ["قەڵای هەولێر لە کام ساڵدا خرایە لیستی میراتی جیهانیی یونسکۆوە؟", ["٢٠١٤", "٢٠٠٤", "٢٠١٩", "١٩٩٤"]], ["ڕۆژژمێری «Advent» بە نەریت چەند ڕۆژ دەژمێرێت پێش کریسمس؟", ["٢٤", "١٢", "٣٠", "٧"]], ["گۆرانیی «دوازدە ڕۆژی کریسمس» باسی چەند ڕۆژ دەکات؟", ["١٢", "٧", "٢٤", "١٠"]], ["لە شەوی سەری ساڵدا، تۆپە ڕووناکەکە لە کام شوێنی بەناوبانگ دادەبەزێت؟", ["تایمز سکوێری نیویۆرک", "پیکادیلی لەندەن", "شانزێلیزێی پاریس", "شیبویای تۆکیۆ"]], ["کام وڵات لە یەکەمینەکانە کە پێشوازی لە ساڵی نوێ دەکات؟", ["کیریباتی", "یابان", "بەریتانیا", "بەڕازیل"]], ["کام لەم ساڵانە ساڵی کەبیسەیە (٣٦٦ ڕۆژ)؟", ["٢٠٢٨", "٢٠٢٦", "٢٠٢٧", "٢٠٢٩"]], ["شیرینیی «پانێتۆنی» لە بنەڕەتدا هی کام وڵاتە؟", ["ئیتاڵیا", "فەرەنسا", "ئیسپانیا", "یۆنان"]], ["کێکی «شتۆلن» (Stollen)ی کریسمس هی کام وڵاتە؟", ["ئەڵمانیا", "پۆڵەندا", "ئوکرانیا", "بەلجیکا"]], ["بسکیتی «جینجەربرێد» تامی سەرەکیی لە چییەوە دێت؟", ["زەنجەفیل", "دارچین", "قاوە", "لیمۆ"]], ["گۆرانیی «All I Want for Christmas Is You» هی کێیە؟", ["مارایا کاری", "ئەدێل", "بیۆنسێ", "شاکیرا"]], ["گۆرانیی «Last Christmas» لە ساڵی ١٩٨٤ لەلایەن کام گرووپەوە بڵاوکرایەوە؟", ["Wham!", "ABBA", "Queen", "The Beatles"]], ["لە فیلمی «Home Alone 2» کێڤین لە کام شار بزر دەبێت؟", ["نیویۆرک", "شیکاگۆ", "لۆس ئەنجلس", "بۆستن"]], ["لە کام وڵاتدا کریسمس دەکەوێتە ناوەڕاستی هاوین؟", ["ئوسترالیا", "کەنەدا", "ئەڵمانیا", "ڕووسیا"]], ["لە یاباندا، خواردنی بەناوبانگی شەوی کریسمس چییە؟", ["مریشکی سوورکراوی KFC", "سوشی", "پیتزا", "قەلەمیشک"]], ["ئاسکی باکوور (Reindeer) لە ئەمریکای باکوور بە چ ناوێک ناسراوە؟", ["کاریبۆ", "مووس", "ئێلک", "ئیمپالا"]], ["ئاو لە چەند پلەی سەدی دەبەستێت؟", ["٠", "٤", "−١٠", "١٠"]], ["کام هەسارە بە «هەسارە سوورەکە» ناسراوە؟", ["مەریخ", "زوهەرە", "موشتەری", "زوحەل"]], ["پایتەختی نەرویج کامەیە؟", ["ئۆسلۆ", "ستۆکهۆڵم", "هێلسنکی", "کۆپنهاگن"]], ["بازاڕی کریسمسی بەناوبانگی «کریستکیندلەسمارکت» لە کام شاری ئەڵمانیایە؟", ["نورنبێرگ", "بەرلین", "میونخ", "هامبورگ"]]]; const TN=10, TS=15, LET=['١','٢','٣','٤'];
+let tItems=[], ti=0, tScore=0, tRes=[], tT=TS, tTimer=null, tDone=false;
+function startTrivia(){ stopAll(); let seen=load('vg_tq',[]); let pool=TQ.map((_,i)=>i).filter(i=>!seen.includes(i)); if(pool.length<TN){ seen=[]; pool=TQ.map((_,i)=>i); }
+  const pick=shuffle(pool).slice(0,TN); save('vg_tq',seen.concat(pick)); tItems=pick.map(i=>{ const [q,o]=TQ[i], opts=shuffle(o); return {q,opts,correct:opts.indexOf(o[0]),ans:o[0]}; });
+  ti=0; tScore=0; tRes=[]; show('s-trivia'); tPaint(); stopFns.push(()=>clearInterval(tTimer)); }
+function tPaint(){ const it=tItems[ti]; tDone=false; $('qn').textContent=kd(ti+1); $('qdots').innerHTML=Array.from({length:TN},(_,k)=>`<i class="${k<ti?(tRes[k]?'ok':'bad'):(k===ti?'cur':'')}"></i>`).join('');
+  $('qtext').textContent=it.q; $('qopts').innerHTML=it.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${LET[k]}</span><span>${o}</span></button>`).join('');
+  $('qopts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>tPick(+b.dataset.k)); $('qnext').style.display='none'; tT=TS; clearInterval(tTimer); tTimer=setInterval(()=>{ tT-=.1; $('qbar').style.width=Math.max(0,tT/TS*100)+'%'; if(tT<=0) tPick(-1); },100); $('qbar').style.width='100%'; }
+function tPick(k){ if(tDone) return; tDone=true; clearInterval(tTimer); const it=tItems[ti], ok=k===it.correct; tRes[ti]=ok; if(ok) tScore++;
+  $('qopts').querySelectorAll('.opt').forEach((b,j)=>{ b.disabled=true; b.classList.add(j===it.correct?'ok':j===k?'bad':'dim'); }); ok?sfx.good():sfx.bad();
+  $('qnext').textContent= ti===TN-1?'ئەنجامەکەم ببینە 🎁':'پرسیاری داهاتوو ←'; $('qnext').style.display='block'; }
+$('qnext').onclick=()=>{ if(ti<TN-1){ ti++; tPaint(); } else tFinish(); };
+function tFinish(){ const nb=best.trivia==null||tScore>best.trivia; if(nb){ best.trivia=tScore; save('vg_phone_best',best); } if(tScore>=6){ boom(); rain(); sfx.jingle(); }
+  const title= tScore>=9?'شارەزای کریسمسی! 🏆': tScore>=6?'ئافەرین! 🎉':'هەوڵێکی تر بدە!';
+  openOv(`<div class="e">🧠</div><h2>${title}</h2><p><b style="color:var(--gold2);font-size:30px">${kd(tScore)}</b> لە ١٠<br>${nb?'باشترین ئەنجامی نوێ!':'باشترین: '+kd(best.trivia)+' لە ١٠'}</p>${resBtns('١٠ پرسیاری نوێ')}`,{o1:startTrivia,o2:()=>show('s-home')}); }
+
+/* ===== 6. BELL MEMORY (Simon) ===== */
+const BN=[523,659,784,1047]; let sSeq=[], sPos=0, sInput=false, sLevel=0, sTO=[];
+function startSimon(){ stopAll(); show('s-simon'); sSeq=[]; sLevel=0; sInput=false; $('sLvl').textContent='ئاست ٠'; $('sMsg').textContent=''; $('sGo').style.display='block'; $('sGo').textContent='دەستپێبکە ▶'; stopFns.push(()=>{ sTO.forEach(clearTimeout); sTO=[]; sInput=false; }); }
+function flash(i,dur=380){ const b=document.querySelector('.bell[data-b="'+i+'"]'); b.classList.add('lit'); bell(BN[i]); sTO.push(setTimeout(()=>b.classList.remove('lit'),dur)); }
+function sNext(){ sLevel++; $('sLvl').textContent='ئاست '+kd(sLevel); sSeq.push(Math.floor(Math.random()*4)); sInput=false; sPos=0; $('sMsg').textContent='سەیر بکە... 👀';
+  const gap=Math.max(320,640-sLevel*22); sSeq.forEach((b,k)=>sTO.push(setTimeout(()=>flash(b,gap*.65),500+k*gap))); sTO.push(setTimeout(()=>{ sInput=true; $('sMsg').textContent='نۆرەی تۆیە! 👆'; },500+sSeq.length*gap)); }
+$('sGo').onclick=()=>{ unlock(); $('sGo').style.display='none'; sSeq=[]; sLevel=0; sNext(); };
+document.querySelectorAll('.bell').forEach(b=>b.onpointerdown=e=>{ e.preventDefault(); if(!sInput) return; const i=+b.dataset.b; flash(i,220);
+  if(i!==sSeq[sPos]){ sInput=false; sfx.bad(); const lv=sLevel-1, nb=!best.simon||lv>best.simon; if(nb&&lv>0){ best.simon=lv; save('vg_phone_best',best); } if(lv>=5){ boom(); rain(); sfx.jingle(); }
+    sTO.push(setTimeout(()=>openOv(`<div class="e">🔔</div><h2>${nb&&lv>0?'باشترین ئاستی نوێ! 🏆':'هەڵە بوو!'}</h2><p>تۆ <b style="color:var(--gold2);font-size:26px">${kd(lv)}</b> ئاستت تەواو کرد<br>باشترین: ${kd(best.simon||0)}</p>${resBtns('دووبارە یاری بکە')}`,{o1:()=>{ closeOv(); startSimon(); },o2:()=>show('s-home')}),500)); return; }
+  sPos++; if(sPos===sSeq.length){ sInput=false; $('sMsg').textContent='ڕاستە! ✨'; const r=b.getBoundingClientRect(); boom(r.left+r.width/2,r.top+r.height/2,20); sTO.push(setTimeout(sNext,900)); } });
+
+/* ===== 7. CHRISTMAS 2048 ===== */
+const ICON={2:'❄️',4:'🍪',8:'🔔',16:'🧦',32:'🎁',64:'⭐',128:'🦌',256:'⛄',512:'🎅',1024:'🛷',2048:'🎄',4096:'🏆'};
+const TCOL={2:'#fcf1e0',4:'#f6e4c4',8:'#f6d27a',16:'#f2b45a',32:'#ef8f4a',64:'#e8603f',128:'#d8343a',256:'#b8282e',512:'#6fd18a',1024:'#1f8a4c',2048:'#e8b84a',4096:'#7cc4ff'};
+let gG, gScore=0, gOver=false, gWonShown=false, gId=0;
+function start48(){ stopAll(); show('s-g48'); gG=Array.from({length:4},()=>Array(4).fill(null)); gScore=0; gOver=false; gWonShown=false; add48(); add48(); draw48(true); }
+function add48(){ const e=[]; for(let r=0;r<4;r++) for(let c=0;c<4;c++) if(!gG[r][c]) e.push([r,c]); if(!e.length) return; const [r,c]=e[Math.floor(Math.random()*e.length)]; gG[r][c]={v:Math.random()<.9?2:4,id:++gId,isNew:true}; }
+function draw48(){ const B=$('g48'), W=B.clientWidth-16, s=W/4, gap=6;
+  if(!B.querySelector('.cell')){ for(let r=0;r<4;r++) for(let c=0;c<4;c++) B.insertAdjacentHTML('beforeend',`<div class="cell" style="left:${8+c*s+gap/2}px;top:${8+r*s+gap/2}px;width:${s-gap}px;height:${s-gap}px"></div>`); }
+  const keep=new Set(); let mx=2;
+  for(let r=0;r<4;r++) for(let c=0;c<4;c++){ const t=gG[r][c]; if(!t) continue; keep.add(String(t.id)); mx=Math.max(mx,t.v); let el=B.querySelector(`.tl[data-id="${t.id}"]`);
+    if(!el){ el=document.createElement('div'); el.className='tl'; el.dataset.id=t.id; B.appendChild(el); }
+    el.style.cssText=`left:${8+c*s+gap/2}px;top:${8+r*s+gap/2}px;width:${s-gap}px;height:${s-gap}px;background:${TCOL[t.v]||'#7cc4ff'};${t.v>=128?'color:#fff;':''}`;
+    el.innerHTML=`<span>${ICON[t.v]||'🏆'}</span>${kd(t.v)}`; el.classList.toggle('new',!!t.isNew); el.classList.toggle('merged',!!t.merged); t.isNew=false; t.merged=false; }
+  B.querySelectorAll('.tl').forEach(el=>{ if(!keep.has(el.dataset.id)) el.remove(); });
+  $('gScore').textContent='خاڵ: '+kd(gScore); $('gBest').textContent=kd(Math.max(best.g48||0,gScore)); $('gMax').textContent=kd(mx); return mx; }
+function move48(dir){ if(gOver) return; // dir: 0 left,1 right,2 up,3 down
+  let moved=false; const line=i=>[0,1,2,3].map(j=> dir<2 ? [i, dir===0?j:3-j] : [dir===2?j:3-j, i]);
+  for(let i=0;i<4;i++){ const cells=line(i), tiles=cells.map(([r,c])=>gG[r][c]).filter(Boolean), out=[];
+    for(let k=0;k<tiles.length;k++){ if(k+1<tiles.length && tiles[k].v===tiles[k+1].v){ const v=tiles[k].v*2; out.push({v,id:tiles[k+1].id,merged:true}); gScore+=v; k++; } else out.push(tiles[k]); }
+    cells.forEach(([r,c],k)=>{ const nt=out[k]||null; if((gG[r][c]&&gG[r][c].id)!==(nt&&nt.id) || (gG[r][c]&&nt&&gG[r][c].v!==nt.v)) moved=true; gG[r][c]=nt; }); }
+  if(!moved) return; sfx.pop(); add48(); const mx=draw48(); if(gScore>(best.g48||0)){ best.g48=gScore; save('vg_phone_best',best); }
+  if(mx>=2048 && !gWonShown){ gWonShown=true; boom(); rain(); sfx.jingle(); openOv(`<div class="e">🎄🏆</div><h2>گەیشتیتە ٢٠٤٨!</h2><p>دارەکەی کریسمست دروست کرد! دەتوانیت بەردەوام بیت.</p><button class="btn" id="o1">بەردەوام بە</button><button class="btn ghost" id="o2">گەڕانەوە بۆ یارییەکان</button>`,{o1:closeOv,o2:()=>show('s-home')}); }
+  if(!canMove()){ gOver=true; setTimeout(()=>openOv(`<div class="e">${ICON[mx]||'🏆'}</div><h2>یاری تەواو بوو!</h2><p>خاڵ: <b style="color:var(--gold2);font-size:26px">${kd(gScore)}</b><br>گەورەترین خانە: ${kd(mx)} ${ICON[mx]||''}</p>${resBtns('یاریی نوێ')}`,{o1:start48,o2:()=>show('s-home')}),500); } }
+function canMove(){ for(let r=0;r<4;r++) for(let c=0;c<4;c++){ const t=gG[r][c]; if(!t) return true; if(c<3&&gG[r][c+1]&&gG[r][c+1].v===t.v) return true; if(r<3&&gG[r+1][c]&&gG[r+1][c].v===t.v) return true; } return false; }
+$('gNew').onclick=start48;
+let sw=null; $('g48').addEventListener('pointerdown',e=>{ sw={x:e.clientX,y:e.clientY}; });
+$('g48').addEventListener('pointerup',e=>{ if(!sw) return; const dx=e.clientX-sw.x, dy=e.clientY-sw.y; sw=null; if(Math.max(Math.abs(dx),Math.abs(dy))<24) return; move48(Math.abs(dx)>Math.abs(dy)?(dx<0?0:1):(dy<0?2:3)); });
+addEventListener('keydown',e=>{ if(!$('s-g48').classList.contains('on')) return; const d={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3}[e.key]; if(d!=null){ e.preventDefault(); move48(d); } });
+addEventListener('resize',()=>{ if($('s-g48').classList.contains('on')){ $('g48').querySelectorAll('.cell').forEach(c=>c.remove()); draw48(); } });
+
 home();
-window.__ph={ startWord, startCatch, startTower, startPuz, get wWord(){ return wWord; }, get pzOrder(){ return pzOrder; } };
+window.__ph={ startWord, startCatch, startTower, startPuz, get wWord(){ return wWord; }, get pzOrder(){ return pzOrder; }, get tItems(){ return tItems; }, get sSeq(){ return sSeq; }, get sInput(){ return sInput; }, move48, get gG(){ return gG; } };
 })();
 </script>
 </body>
