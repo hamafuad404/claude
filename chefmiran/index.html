@@ -117,10 +117,10 @@ canvas#maze{width:min(100%,400px);border-radius:16px;box-shadow:0 0 0 4px var(--
   <p class="lead">تا خواردنەکەت ئامادە دەبێت، یارییەک هەڵبژێرە و کاتێکی خۆش بەسەر ببە و داشکاندن وەربگرە! 🎄</p>
   <button class="prize" id="prizeBtn" type="button">🎁 داشکاندنی ١٠٪ت بردەوە — کرتە بکە بۆ پیشاندان</button>
   <div class="games">
-    <button class="gcard" type="button" data-go="quiz"><span class="n">١</span><span class="ic">🧠</span><b>پرسیار و وەڵام</b><small>٥ پرسیاری نوێ لە هەر جارێکدا</small><span class="best" id="b-quiz"></span></button>
-    <button class="gcard" type="button" data-go="puzzle"><span class="n">٢</span><span class="ic">🧩</span><b>پەزڵ</b><small>پارچەکان ڕێک بخەرەوە</small><span class="best" id="b-puzzle"></span></button>
-    <button class="gcard" type="button" data-go="sea"><span class="n">٣</span><span class="ic">🦐</span><b>ئەمە چییە؟</b><small>ناوی خواردنە دەریاییەکان بزانە</small><span class="best" id="b-sea"></span></button>
-    <button class="gcard" type="button" data-go="maze"><span class="n">٤</span><span class="ic">🦈</span><b>ڕێگای شێف میران</b><small>ڕێگای دروست بدۆزەوە، وریابە قرشەکە نەتخوات!</small><span class="best" id="b-maze"></span></button>
+    <button class="gcard" type="button" data-go="quiz"><span class="n">١</span><span class="ic">🧠</span><b>پرسیار و وەڵام</b><small>٥ پرسیار، ١٢ چرکە — بۆ بردنەوە ٤ لە ٥</small><span class="best" id="b-quiz"></span></button>
+    <button class="gcard" type="button" data-go="puzzle"><span class="n">٢</span><span class="ic">🧩</span><b>پەزڵ</b><small>بۆ بردنەوە ٤×٤ یان ٥×٥ تەواو بکە</small><span class="best" id="b-puzzle"></span></button>
+    <button class="gcard" type="button" data-go="sea"><span class="n">٣</span><span class="ic">🦐</span><b>ئەمە چییە؟</b><small>بۆ بردنەوە ٧ لە ٨ ڕاست بێت</small><span class="best" id="b-sea"></span></button>
+    <button class="gcard" type="button" data-go="maze"><span class="n">٤</span><span class="ic">🦈</span><b>ڕێگای شێف میران</b><small>ڕێستۆرانتەکە شاردراوەتەوە — وریابە قرشەکە نەتخوات!</small><span class="best" id="b-maze"></span></button>
   </div>
   <p class="foot">کریسمس و سەری ساڵتان پیرۆز · ڕێستۆرانتی شێف میران</p>
 </section>
@@ -179,7 +179,7 @@ canvas#maze{width:min(100%,400px);border-radius:16px;box-shadow:0 0 0 4px var(--
 <section class="screen" id="s-maze">
   <div class="top"><button class="back" type="button" data-home>→ یارییەکان</button><div class="chip" id="mzinfo"></div></div>
   <div class="title2" style="font-size:19px">ماسییە بچکۆلەکە بگەیەنە <span style="color:var(--gold2)">شێف میران</span></div>
-  <div class="mz-legend"><span>🐟 تۆ</span><span>🍽 ڕێستۆرانت</span><span>❓ ٢ ڕێگا قرشی تێدایە!</span></div>
+  <div class="mz-legend"><span>🐟 تۆ</span><span>❓ ٣ کۆتایی: یەکێکیان ڕێستۆرانتی شێف میرانە، دووانیان قرش!</span></div>
   <div class="mz-wrap"><canvas id="maze" aria-label="یاریی ڕێگا"></canvas></div>
   <div class="pad"><button class="u" type="button" aria-label="سەرەوە">▲</button><button class="l" type="button" aria-label="چەپ">◀</button><button class="d" type="button" aria-label="خوارەوە">▼</button><button class="r" type="button" aria-label="ڕاست">▶</button></div>
   <p class="lead" style="font-size:12.5px;margin-top:8px">پەنجەت ڕابکێشە لەسەر یارییەکە یان دوگمەکان بەکاربهێنە.</p>
@@ -240,7 +240,7 @@ function result(big, title, text, againLabel, againFn, review){
 }
 
 /* ============ GAME 1: QUIZ (5 new questions each time) ============ */
-const QN=5, QSECS=20; let qItems=[], qi=0, qScore=0, qRes=[], qPicks=[], qT=QSECS, qTimer=null, qDone=false;
+const QN=5, QSECS=12; let qItems=[], qi=0, qScore=0, qRes=[], qPicks=[], qT=QSECS, qTimer=null, qDone=false;
 function startQuiz(){
   let seen=load('cm_seen',[]);
   let pool=QUIZ.map((_,i)=>i).filter(i=>!seen.includes(i));
@@ -265,10 +265,10 @@ function qPick(k){
 $('qnext').onclick=()=>{ if(qi<QN-1){ qi++; qPaint(); } else qFinish(); };
 function qFinish(){
   if(best.quiz==null||qScore>best.quiz){ best.quiz=qScore; save('cm_best',best); }
-  const t = qScore===5?'هەمووی ڕاست بوو! 🏆':qScore>=3?'ئافەرین! 🎉':'باش بوو، دووبارە هەوڵ بدە!';
+  const t = qScore===5?'هەمووی ڕاست بوو! 🏆':qScore>=4?'ئافەرین! بردتەوە 🎉':'بۆ بردنەوە دەبێت ٤ لە ٥ ڕاست بێت!';
   result(`${kd(qScore)}<small> لە ٥</small>`, t, 'هەر جارێک ٥ پرسیاری نوێ دێت — دووبارە یاری بکە!', 'پرسیاری نوێ ⟳', startQuiz,
     qItems.map((it,k)=>`<div class="rv"><span class="m ${qRes[k]?'ok':'bad'}">${qRes[k]?'✓':'✗'}</span><div>${it.q}<br><b>${it.answer}</b></div></div>`).join(''));
-  if(qScore>=3){ markWon('quiz'); boom(); rain(140); jingle(); }
+  if(qScore>=4){ markWon('quiz'); boom(); rain(140); jingle(); }
 }
 
 /* ============ GAME 3: SEAFOOD NAMES ============ */
@@ -292,10 +292,10 @@ function sPick(k){
 $('snext').onclick=()=>{ if(si<SN-1){ si++; sPaint(); } else sFinish(); };
 function sFinish(){
   if(best.sea==null||sScore>best.sea){ best.sea=sScore; save('cm_best',best); }
-  const t = sScore===SN?'شارەزای خواردنی دەریاییت! 🏆':sScore>=5?'زۆر باشە! 🦐':'هەوڵێکی تر بدە! 🐟';
+  const t = sScore===SN?'شارەزای خواردنی دەریاییت! 🏆':sScore>=7?'زۆر باشە! بردتەوە 🦐':'بۆ بردنەوە دەبێت ٧ لە ٨ ڕاست بێت! 🐟';
   result(`${kd(sScore)}<small> لە ${kd(SN)}</small>`, t, 'ئەم خواردنە دەریاییانە لە شێف میران تاقی بکەرەوە!', 'یاریی نوێ ⟳', startSea,
     sItems.map((it,k)=>`<div class="rv"><span class="m ${sRes[k]?'ok':'bad'}">${sRes[k]?'✓':'✗'}</span><div><b>${it.a.name}</b></div></div>`).join(''));
-  if(sScore>=5){ markWon('sea'); boom(); rain(140); jingle(); }
+  if(sScore>=7){ markWon('sea'); boom(); rain(140); jingle(); }
 }
 
 /* ============ GAME 2: PUZZLE (tap two tiles to swap) ============ */
@@ -338,17 +338,17 @@ function pzTap(piece){
   pzDraw(false);
 }
 function pzWin(){
-  board.classList.add('won'); markWon('puzzle'); if(!best.puzzle||pzMoves<best.puzzle){ best.puzzle=pzMoves; save('cm_best',best); }
+  board.classList.add('won'); const pzCounts=pzN>=4; if(pzCounts) markWon('puzzle'); if(!best.puzzle||pzMoves<best.puzzle){ best.puzzle=pzMoves; save('cm_best',best); }
   boom(); setTimeout(boom,400); rain(180); jingle();
   const s=Math.floor((Date.now()-pzStart)/1000);
-  openOv(`<div class="emo">🧩</div><div class="rtitle">ئافەرین! تەواو بوو</div><p class="rtext">بە ${kd(pzMoves)} جووڵە و ${kd(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))} خولەک پەزڵەکەت ڕێک خستەوە.</p>
+  openOv(`<div class="emo">🧩</div><div class="rtitle">ئافەرین! تەواو بوو</div><p class="rtext">بە ${kd(pzMoves)} جووڵە و ${kd(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'))} خولەک پەزڵەکەت ڕێک خستەوە.${pzCounts?'':'<br><b style="color:var(--gold2)">بۆ بردنەوە، ئاستی ٤×٤ یان ٥×٥ تەواو بکە!</b>'}</p>
     <button class="btn" id="ov1">پەزڵی نوێ</button><button class="btn ghost" id="ov2">گەڕانەوە بۆ یارییەکان</button>`,
     {ov1:()=>{closeOv(); if(pzN<5){ pzN++; $('pzlevel').querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n===pzN)); } newPuzzle(true);}, ov2:()=>{closeOv(); show('s-home');}});
 }
 
 /* ============ GAME 4: SHARK MAZE ============ */
 const cv=$('maze'), mx=cv.getContext('2d');
-const COLS=9, ROWS=11; let cell=36, MW=0, MH=0, open=null, start=null, ends=[], player=null, mzRun=false, mzMoves=0, shark=null, anim=null;
+const COLS=11, ROWS=13; let cell=36, MW=0, MH=0, open=null, start=null, ends=[], player=null, mzRun=false, mzMoves=0, shark=null, anim=null;
 const LOGOIMG=new Image(); LOGOIMG.src=LOGO;
 function idx(c,r){ return r*COLS+c; }
 function genMaze(){
@@ -441,7 +441,7 @@ function mzLoop(t){
   mx.fillStyle='rgba(255,255,255,.14)'; mx.beginPath(); mx.arc((start[0]+.5)*cell,(start[1]+.5)*cell,cell*.42,0,7); mx.fill();
   // ends
   for(const e of ends){ const x=(e.c+.5)*cell, y=(e.r+.5)*cell;
-    if(e.type==='home'){ mx.save(); mx.shadowColor='#f6d27a'; mx.shadowBlur=14+6*Math.sin(t/300); mx.fillStyle='#fff'; mx.beginPath(); mx.arc(x,y,cell*.44,0,7); mx.fill(); mx.restore();
+    if(e.type==='home' && e.revealed){ mx.save(); mx.shadowColor='#f6d27a'; mx.shadowBlur=14+6*Math.sin(t/300); mx.fillStyle='#fff'; mx.beginPath(); mx.arc(x,y,cell*.44,0,7); mx.fill(); mx.restore();
       if(LOGOIMG.complete) { mx.save(); mx.beginPath(); mx.arc(x,y,cell*.4,0,7); mx.clip(); mx.drawImage(LOGOIMG,x-cell*.4,y-cell*.4,cell*.8,cell*.8); mx.restore(); } }
     else if(!e.revealed){ mx.fillStyle='rgba(255,255,255,.18)'; mx.beginPath(); mx.arc(x,y,cell*.38,0,7); mx.fill(); mx.fillStyle='#fff'; mx.font=`900 ${cell*.5}px "Noto Kufi Arabic",sans-serif`; mx.textAlign='center'; mx.textBaseline='middle'; mx.fillText('؟',x,y+2); }
   }
