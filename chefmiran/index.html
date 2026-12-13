@@ -145,7 +145,7 @@ canvas#maze{width:min(100%,400px);border-radius:16px;box-shadow:0 0 0 4px var(--
   <button class="prize" id="prizeBtn" type="button">🎁 داشکاندنی ١٠٪ت بردەوە — کرتە بکە بۆ پیشاندان</button>
   <div class="games">
     <button class="gcard" type="button" data-go="quiz"><span class="n">١</span><span class="ic">🧠</span><b>پرسیار و وەڵام</b><small>٥ پرسیار، ١٢ چرکە — بۆ بردنەوە ٤ لە ٥</small><span class="best" id="b-quiz"></span></button>
-    <button class="gcard" type="button" data-go="memory"><span class="n">٢</span><span class="ic">🃏</span><b>کارتەکانی دەریا</b><small>٨ جووت — بۆ بردنەوە لە ٢٠ هەوڵ یان کەمتردا</small><span class="best" id="b-memory"></span></button>
+    <button class="gcard" type="button" data-go="memory"><span class="n">٢</span><span class="ic">🃏</span><b>کارتەکانی دەریا</b><small>٨ جووت — تەنها ٥ هەڵەت هەیە!</small><span class="best" id="b-memory"></span></button>
     <button class="gcard" type="button" data-go="sea"><span class="n">٣</span><span class="ic">🦐</span><b>ئەمە چییە؟</b><small>بۆ بردنەوە ٧ لە ٨ ڕاست بێت</small><span class="best" id="b-sea"></span></button>
     <button class="gcard" type="button" data-go="order"><span class="n">٤</span><span class="ic">👨‍🍳</span><b>داواکاریی شێف</b><small>داواکارییەکە لەبیر بکە — بۆ بردنەوە ٦ خواردن بە ڕیز</small><span class="best" id="b-order"></span></button>
   </div>
@@ -190,9 +190,9 @@ canvas#maze{width:min(100%,400px);border-radius:16px;box-shadow:0 0 0 4px var(--
 <section class="screen" id="s-memory">
   <div class="top"><button class="back" type="button" data-home>→ یارییەکان</button><div class="chip" id="memInfo"></div></div>
   <div class="title2" style="font-size:20px">کارتەکانی دەریا</div>
-  <p class="lead" style="font-size:13px">جووتە وێنەکان بدۆزەرەوە. بۆ بردنەوە دەبێت هەموویان لە <b style="color:var(--gold2)">٢٠ هەوڵ</b> یان کەمتردا بدۆزیتەوە!</p>
+  <p class="lead" style="font-size:13px">جووتە وێنەکان بدۆزەرەوە. تەنها <b style="color:var(--gold2)">٥ هەڵە</b>ت هەیە — هەڵەی شەشەم یاری کۆتایی پێدەهێنێت!</p>
   <div class="memgrid" id="memGrid"></div>
-  <div class="pz-bar"><span>هەوڵ: <b id="memMoves">٠</b> / ٢٠</span><span>جووت: <b id="memPairs">٠</b> / ٨</span></div>
+  <div class="pz-bar"><span>هەڵە: <b id="memMoves">٠</b> / ٥</span><span>جووت: <b id="memPairs">٠</b> / ٨</span></div>
   <button class="btn ghost" id="memNew" type="button" style="max-width:400px">یاریی نوێ ⟳</button>
 </section>
 
@@ -239,7 +239,7 @@ $('prizeBtn').onclick=()=>{ audio(); showPrize(); };
 function markWon(g){ best.won=best.won||{}; best.won[g]=true; save('cm_best',best); }
 function home(){
   $('b-quiz').textContent = best.quiz!=null ? `باشترین: ${kd(best.quiz)} لە ٥` : 'یاریی نوێ';
-  $('b-memory').textContent = best.memory ? `باشترین: ${kd(best.memory)} هەوڵ` : 'یاریی نوێ';
+  $('b-memory').textContent = best.memory!=null ? `باشترین: ${kd(best.memory)} هەڵە` : 'یاریی نوێ';
   $('b-sea').textContent = best.sea!=null ? `باشترین: ${kd(best.sea)} لە ٨` : 'یاریی نوێ';
   $('b-order').textContent = best.order ? `باشترین: ${kd(best.order)} خواردن` : 'یاریی نوێ';
   const W=best.won||{}; ['quiz','memory','sea','order'].forEach(g=>{ const c=document.querySelector(`[data-go=${g}]`); c.classList.toggle('won',!!W[g]); if(W[g]) $('b-'+g).textContent='✓ ئەم یارییەت بردەوە'; });
@@ -320,22 +320,22 @@ function sFinish(){
 }
 
 /* ============ GAME 2: SEAFOOD MEMORY (win in 20 moves or fewer) ============ */
-const MEM_LIMIT=20; let memCards=[], memOpen=[], memLock=false, memMoves=0, memPairs=0;
+const MEM_LIMIT=5; let memCards=[], memOpen=[], memLock=false, memMoves=0, memPairs=0, memMiss=0, memOver=false;
 $('memNew').onclick=()=>startMemory();
-function startMemory(){ show('s-memory'); const pick=shuffle(SEA).slice(0,8); memCards=shuffle(pick.flatMap(a=>[a,a])); memOpen=[]; memLock=false; memMoves=0; memPairs=0;
+function startMemory(){ show('s-memory'); const pick=shuffle(SEA).slice(0,8); memCards=shuffle(pick.flatMap(a=>[a,a])); memOpen=[]; memLock=false; memMoves=0; memPairs=0; memMiss=0; memOver=false;
   $('memGrid').innerHTML=memCards.map((a,i)=>`<button class="mcard" type="button" data-i="${i}" aria-label="کارت"><span class="b"><img src="${LOGO}" alt=""></span><span class="f"><img src="${a.img}" alt="${a.name}"></span></button>`).join('');
   $('memGrid').querySelectorAll('.mcard').forEach(b=>b.onclick=()=>memTap(+b.dataset.i,b)); memPaint(); }
-function memPaint(){ $('memMoves').textContent=kd(memMoves); $('memPairs').textContent=kd(memPairs); $('memInfo').textContent= memMoves>MEM_LIMIT ? 'هەوڵەکان تەواو بوون' : 'ماوە: '+kd(MEM_LIMIT-memMoves)+' هەوڵ'; $('memInfo').style.color= memMoves>MEM_LIMIT-4 ? '#ff8a80' : ''; }
-function memTap(i,b){ if(memLock||b.classList.contains('open')||b.classList.contains('done')) return; audio(); tick(); b.classList.add('open'); memOpen.push([i,b]);
+function memPaint(){ $('memMoves').textContent=kd(memMiss); $('memPairs').textContent=kd(memPairs); $('memInfo').textContent='❤️'.repeat(Math.max(0,MEM_LIMIT-memMiss))+'🤍'.repeat(Math.min(MEM_LIMIT,memMiss)); $('memInfo').style.color=''; }
+function memTap(i,b){ if(memOver||memLock||b.classList.contains('open')||b.classList.contains('done')) return; audio(); tick(); b.classList.add('open'); memOpen.push([i,b]);
   if(memOpen.length<2) return; memMoves++; const [[i1,b1],[i2,b2]]=memOpen; memOpen=[];
   if(memCards[i1].id===memCards[i2].id){ memPairs++; setTimeout(()=>{ b1.classList.add('done'); b2.classList.add('done'); good(); const r=b2.getBoundingClientRect(); boom(r.left+r.width/2,r.top+r.height/2,24); memPaint(); if(memPairs===8) memEnd(); },300); }
-  else { memLock=true; setTimeout(()=>{ b1.classList.remove('open'); b2.classList.remove('open'); memLock=false; },850); }
+  else { memLock=true; memMiss++; bad(); if(memMiss>MEM_LIMIT){ memOver=true; setTimeout(()=>{ $('memGrid').querySelectorAll('.mcard').forEach(c=>c.classList.add('open')); memEnd(); },700); } else setTimeout(()=>{ b1.classList.remove('open'); b2.classList.remove('open'); memLock=false; },850); }
   memPaint(); }
-function memEnd(){ const won=memMoves<=MEM_LIMIT; if(!best.memory||memMoves<best.memory){ best.memory=memMoves; save('cm_best',best); }
-  if(won){ markWon('memory'); boom(); setTimeout(boom,400); rain(180); jingle(); } else bad();
-  openOv(`<div class="emo">${won?'🦐🏆':'🃏'}</div><div class="rtitle">${won?'ئافەرین! بردتەوە':'هەموویانت دۆزییەوە، بەڵام...'}</div>
-    <p class="rtext">بە ${kd(memMoves)} هەوڵ هەموو جووتەکانت دۆزییەوە.${won?'':'<br><b style="color:var(--gold2)">بۆ بردنەوە دەبێت لە ٢٠ هەوڵ یان کەمتردا تەواوی بکەیت!</b>'}</p>
-    <button class="btn" id="ov1">یاریی نوێ</button><button class="btn ghost" id="ov2">گەڕانەوە بۆ یارییەکان</button>`, {ov1:()=>{closeOv(); startMemory();}, ov2:()=>{closeOv(); show('s-home');}}); }
+function memEnd(){ const won=!memOver && memPairs===8; if(won && (best.memory==null||memMiss<best.memory)){ best.memory=memMiss; save('cm_best',best); }
+  if(won){ markWon('memory'); boom(); setTimeout(boom,400); rain(180); jingle(); }
+  setTimeout(()=>openOv(`<div class="emo">${won?'🦐🏆':'🃏'}</div><div class="rtitle">${won?'ئافەرین! بردتەوە':'هەڵەکانت تەواو بوون!'}</div>
+    <p class="rtext">${won?`هەموو جووتەکانت دۆزییەوە بە ${kd(memMiss)} هەڵە.`:`${kd(memPairs)} جووت لە ٨ت دۆزییەوە.<br><b style="color:var(--gold2)">بۆ بردنەوە دەبێت هەموویان بدۆزیتەوە پێش ئەوەی ٥ هەڵەکەت تەواو ببێت!</b>`}</p>
+    <button class="btn" id="ov1">یاریی نوێ</button><button class="btn ghost" id="ov2">گەڕانەوە بۆ یارییەکان</button>`, {ov1:()=>{closeOv(); startMemory();}, ov2:()=>{closeOv(); show('s-home');}}), won?0:900); }
 
 /* ============ GAME 4: CHEF'S ORDER (remember the order, in sequence) ============ */
 const OD_LENS=[3,4,5,6], OD_SHOW=[3500,4000,4500,5000]; let odRound=0, odHearts=2, odSeq=[], odGridItems=[], odPos=0, odTO=[], odActive=false;
