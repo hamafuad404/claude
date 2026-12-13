@@ -569,7 +569,7 @@ $('lhWin').onclick=()=>{ unlock(); lhShowWin(); };
 
 /* ===== RIDDLE TRAIL (each answer unlocks the next riddle) ===== */
 // edit the riddles to match real places at the market; each stop's 4-digit code is stored as a hash
-const RT=[{n:'١',q:'لە کوێ دارێکی گەورەی ڕازاوە هەیە کە هەمووان وێنەی لەگەڵ دەگرن؟ 🎄',h:1222041603},{n:'٢',q:'شوێنێک کە ڕووناکی و مۆسیقای تێدایە و خەڵک لێی کۆدەبنەوە بۆ ئاهەنگ؟ 🎶',h:1188486365},{n:'٣',q:'لە سەرمای زستاندا، لە کوێ شتێکی گەرم و شیرین دەخۆیتەوە؟ ☕',h:634824938},{n:'٤',q:'کۆتا وێستگە: ئەو گۆشەیەی کە یاری و خەڵاتی تێدایە! 🎁',h:1071043032}], RT_STORE='xmas_riddle_v2', RT_SYMS=['?','!','@','&','#','*','%','$','+','='], RT_WAIT=30;
+const RT=[{n:'١',q:'لە کوێ دارێکی گەورەی ڕازاوە هەیە کە هەمووان وێنەی لەگەڵ دەگرن؟ 🎄',h:1222041603},{n:'٢',q:'شوێنێک کە ڕووناکی و مۆسیقای تێدایە و خەڵک لێی کۆدەبنەوە بۆ ئاهەنگ؟ 🎶',h:1188486365},{n:'٣',q:'لە سەرمای زستاندا، لە کوێ شتێکی گەرم و شیرین دەخۆیتەوە؟ ☕',h:634824938},{n:'٤',q:'کۆتا وێستگە: ئەو کۆشکەی کە جوانترین گوڵی هەیە 🌸',h:1071043032}], RT_STORE='xmas_riddle_v2', RT_SYMS=['?','!','@','&','#','*','%','$','+','='], RT_WAIT=30;
 let rt=load(RT_STORE,{done:0});
 function rtHome(){ const c=$('rtCard'); if(!c) return; c.classList.toggle('won',!!rt.win); $('rtTag').textContent= rt.win?'✓ بردتەوە': rt.done?`${kd(rt.done)} لە ${kd(RT.length)}`:'🏆 خەڵات'; }
 function startRiddle(){ stopAll(); show('s-riddle'); rtPaint(); }
