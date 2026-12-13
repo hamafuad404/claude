@@ -112,6 +112,29 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
 .mstat{width:100%;display:flex;justify-content:space-between;margin-top:12px;font:800 15px "Noto Sans Arabic";color:var(--muted)}.mstat b{color:var(--gold2);font-size:20px}
 .mclock{font:900 34px "Noto Kufi Arabic";color:var(--cream)}.mclock.low{color:#ff8a80}
 .mpen{position:absolute;font:900 22px "Noto Kufi Arabic";color:#ff8a80;animation:rise .9s forwards;pointer-events:none}@keyframes rise{to{transform:translateY(-30px);opacity:0}}
+.feat{width:100%;margin-top:16px;display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:22px;border:2px solid var(--gold);background:linear-gradient(135deg,rgba(232,184,74,.22),rgba(232,184,74,.06));color:var(--cream);font:inherit;text-align:right;cursor:pointer;box-shadow:0 14px 30px -16px rgba(232,184,74,.7)}
+.feat:active{transform:scale(.98)}
+.feat .ic{flex:none;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,var(--gold2),var(--gold))}
+.feat .tx{flex:1;min-width:0}.feat b{display:block;font:900 17px "Noto Kufi Arabic";line-height:1.5}.feat small{display:block;font-size:12.5px;color:var(--muted);line-height:1.6}
+.feat .tag{flex:none;font:800 12.5px "Noto Sans Arabic";color:var(--gold2);background:rgba(232,184,74,.18);border-radius:99px;padding:5px 11px}
+.feat.won{border-color:var(--ok);background:linear-gradient(135deg,rgba(63,164,90,.35),rgba(63,164,90,.1))}.feat.won .tag{background:var(--ok);color:#0d2e16}
+.hprog{width:100%;margin-top:14px;display:flex;align-items:center;gap:10px}.hbar{flex:1;height:10px;border-radius:99px;background:rgba(252,241,224,.12);overflow:hidden}.hbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--ok));transition:width .5s}
+.hpct{font:800 14px "Noto Kufi Arabic";color:var(--gold2);white-space:nowrap}
+.hcodes{width:100%;display:grid;gap:12px;margin-top:14px}
+.hcode{display:flex;align-items:center;gap:12px;padding:14px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1.5px solid rgba(232,184,74,.4)}
+.hcode.done{background:linear-gradient(160deg,rgba(63,164,90,.35),rgba(63,164,90,.12));border-color:var(--ok)}
+.hcode.shake{animation:shk .4s}@keyframes shk{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.htick{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font:900 22px "Noto Kufi Arabic";background:rgba(0,0,0,.25);border:2px dashed rgba(252,241,224,.35);color:var(--muted)}
+.hcode.done .htick{background:var(--ok);border:0;color:#0d2e16;font-size:28px;animation:pop .4s}
+.hbody{flex:1;min-width:0;text-align:right}.hlabel{font:800 15px "Noto Kufi Arabic";line-height:1.6}
+.hrow{display:flex;gap:8px;margin-top:6px}
+.hrow input{flex:1;min-width:0;width:100%;height:48px;border-radius:14px;border:2px solid rgba(252,241,224,.25);background:rgba(0,0,0,.28);color:var(--cream);text-align:center;font:800 24px "Noto Sans Arabic",monospace;letter-spacing:10px;direction:ltr;outline:none}
+.hrow input:focus{border-color:var(--gold)}.hrow input::placeholder{color:rgba(252,241,224,.25)}
+.hrow button{flex:none;height:48px;padding:0 16px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#5b1612;font:800 15px "Noto Sans Arabic";cursor:pointer}
+.hmsg{min-height:22px;margin-top:6px;font-size:13px;font-weight:700}.hmsg.bad{color:#ff9a90}
+.hcode.done .hrow{display:none}.hfound{display:none;margin-top:4px;font:800 22px "Noto Sans Arabic";letter-spacing:6px;direction:ltr;text-align:right;color:var(--ok)}.hcode.done .hfound{display:block}
+.hticket{margin-top:12px;border:2px dashed var(--gold);border-radius:16px;padding:10px;font-size:13px;line-height:1.9;background:rgba(0,0,0,.2)}.hticket b{color:var(--gold2);font-size:16px}
+.hticket .ck{display:flex;justify-content:center;gap:8px;margin-top:4px;direction:ltr}.hticket .ck span{background:var(--ok);color:#0d2e16;border-radius:8px;padding:1px 8px;font-weight:800}
 /* overlay */
 .ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,20,.78)}.ov.on{display:flex}
 .card{width:100%;max-width:380px;background:linear-gradient(170deg,#1d3354,#0e1a2b);border:2px solid var(--gold);border-radius:24px;padding:22px 18px;text-align:center;animation:in .3s}
@@ -127,6 +150,7 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
   <div class="badge">🎄</div>
   <h1>یارییەکانی <em>کریسمس</em></h1>
   <p class="lead">بازاڕی کریسمسی ڤۆگ — یارییەک هەڵبژێرە و کاتێکی خۆش بەسەر ببە! ✨</p>
+  <button class="feat" data-go="hunt" id="huntCard"><span class="ic">🎁</span><span class="tx"><b>ڕاوی کۆدەکانی کریسمس</b><small>٣ کۆدە شاردراوەکە بدۆزەرەوە و خەڵات ببەرەوە</small></span><span class="tag" id="huntTag">🏆 خەڵات</span></button>
   <div class="games">
     <button class="gc" data-go="word"><span class="ic">🔤</span><b>وشەکە بدۆزەرەوە</b><small>پیتەکان هەڵبژێرە پێش ئەوەی بەفرەپیاوەکە بتوێتەوە</small><span class="best" id="b-word"></span></button>
     <button class="gc" data-go="catch"><span class="ic">🛷</span><b>دیارییەکان بگرە</b><small>سوارییەکە بجووڵێنە و دیارییەکان بگرە</small><span class="best" id="b-catch"></span></button>
@@ -182,6 +206,17 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
 
 
 
+<section class="scr" id="s-hunt">
+  <div class="top"><button class="back" data-home>→ یارییەکان</button><div class="chip">🏆 خەڵات</div></div>
+  <div class="badge" style="margin-top:14px;font-size:54px">🎁</div>
+  <div class="t2">ڕاوی <span style="color:var(--gold2)">کۆدەکانی</span> کریسمس</div>
+  <p class="lead">٣ پەڕەی کۆد لە شوێنێکی بازاڕەکەدا شاردراونەتەوە. بیاندۆزەرەوە، هەر کۆدێکی ٤ ژمارەیی لێرە بنووسە و خەڵاتەکەت وەربگرە! 🎄</p>
+  <div class="hprog"><div class="hbar"><i id="hBar"></i></div><div class="hpct" id="hPct">٠ لە ٣</div></div>
+  <div class="hcodes" id="hCodes"></div>
+  <button class="btn" id="hWin" style="display:none">🏆 خەڵاتەکەت — کرتە بکە بۆ پیشاندان</button>
+  <p class="lead" style="font-size:12.5px;margin-top:14px">هەر کۆدێک لە پەڕەیەکی A4 دایە کە ژمارەکەی لەسەرە (کۆدی ١، ٢، ٣). دەتوانیت بە هەر ڕیزبەندییەک بیاندۆزیتەوە.</p>
+</section>
+
 <section class="scr" id="s-word">
   <div class="top"><button class="back" data-home>→ یارییەکان</button><div class="chip" id="wInfo"></div></div>
   <div class="t2">وشەکە بدۆزەرەوە</div>
@@ -233,8 +268,8 @@ let stopFns=[];
 function show(id){ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id)); scrollTo(0,0); closeOv(); if(id==='s-home') home(); }
 function stopAll(){ stopFns.forEach(f=>f()); stopFns=[]; }
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{ stopAll(); show('s-home'); });
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ unlock(); ({word:startWord,catch:startCatch,tower:startTower,puz:startPuz,trivia:startTrivia,simon:startSimon,xo2:startXo2,math:startMath})[b.dataset.go](); });
-function home(){ $('b-word').textContent=best.word?`بردنەوە: ${kd(best.word)}`:'یاریی نوێ'; $('b-catch').textContent=best.catch?`باشترین: ${kd(best.catch)}`:'یاریی نوێ'; $('b-tower').textContent=best.tower?`بەرزترین: ${kd(best.tower)}`:'یاریی نوێ'; $('b-puz').textContent=best.puz?`باشترین: ${kd(best.puz)} جووڵە`:'یاریی نوێ'; $('b-trivia').textContent=best.trivia!=null?`باشترین: ${kd(best.trivia)} لە ١٠`:'یاریی نوێ'; $('b-simon').textContent=best.simon?`باشترین: ئاستی ${kd(best.simon)}`:'یاریی نوێ'; $('b-math').textContent=best.math?`باشترین: ${kd(best.math)} لە ١٥`:'یاریی نوێ'; $('b-xo2').textContent='دوو یاریزان لەسەر یەک مۆبایل'; }
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ unlock(); ({word:startWord,catch:startCatch,tower:startTower,puz:startPuz,trivia:startTrivia,simon:startSimon,xo2:startXo2,math:startMath,hunt:startHunt})[b.dataset.go](); });
+function home(){ huntHome(); $('b-word').textContent=best.word?`بردنەوە: ${kd(best.word)}`:'یاریی نوێ'; $('b-catch').textContent=best.catch?`باشترین: ${kd(best.catch)}`:'یاریی نوێ'; $('b-tower').textContent=best.tower?`بەرزترین: ${kd(best.tower)}`:'یاریی نوێ'; $('b-puz').textContent=best.puz?`باشترین: ${kd(best.puz)} جووڵە`:'یاریی نوێ'; $('b-trivia').textContent=best.trivia!=null?`باشترین: ${kd(best.trivia)} لە ١٠`:'یاریی نوێ'; $('b-simon').textContent=best.simon?`باشترین: ئاستی ${kd(best.simon)}`:'یاریی نوێ'; $('b-math').textContent=best.math?`باشترین: ${kd(best.math)} لە ١٥`:'یاریی نوێ'; $('b-xo2').textContent='دوو یاریزان لەسەر یەک مۆبایل'; }
 function openOv(html,h){ $('ovc').innerHTML=html; $('ov').classList.add('on'); for(const k in h){ const el=$(k); if(el) el.onclick=h[k]; } }
 function closeOv(){ $('ov').classList.remove('on'); }
 const resBtns=(again)=>`<button class="btn" id="o1">${again}</button><button class="btn ghost" id="o2">گەڕانەوە بۆ یارییەکان</button>`;
@@ -445,6 +480,32 @@ function xTap(i,b){ if(xOver||xB[i]) return; xB[i]=xTurn; b.textContent=XP[xTurn
     setTimeout(()=>openOv(`<div class="e">${XP[w]}🏆</div><h2>یاریزانی ${kd(w)} بردییەوە!</h2><p>🎅 ${kd(xSc[1])} — ⛄ ${kd(xSc[2])} · یەکسان: ${kd(xSc[0])}</p><button class="btn" id="o1">یاریی داهاتوو</button><button class="btn ghost" id="o2">گەڕانەوە بۆ یارییەکان</button>`,{o1:xRound,o2:()=>show('s-home')}),900); return; }
   if(xB.every(v=>v)){ xOver=true; xSc[0]++; xPaint('یەکسان بوو! 🤝'); sfx.bad(); xFirst=3-xFirst; xGame++; setTimeout(()=>openOv(`<div class="e">🤝</div><h2>یەکسان بوو!</h2><p>🎅 ${kd(xSc[1])} — ⛄ ${kd(xSc[2])} · یەکسان: ${kd(xSc[0])}</p><button class="btn" id="o1">یاریی داهاتوو</button><button class="btn ghost" id="o2">گەڕانەوە بۆ یارییەکان</button>`,{o1:xRound,o2:()=>show('s-home')}),700); return; }
   xTurn=3-xTurn; xPaint(); }
+
+/* ===== CODE HUNT (3 hidden codes) ===== */
+// codes are stored as hashes so they can't be read from the page source
+const HCODES=[{n:'١',h:3147473426},{n:'٢',h:148984172},{n:'٣',h:3164251045}], HSTORE='xmas_hunt_v1';
+const toLatin=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,'');
+function fnv(s){ let x=2166136261>>>0; for(let i=0;i<s.length;i++){ x^=s.charCodeAt(i); x=Math.imul(x,16777619)>>>0; } return x; }
+let hst=load(HSTORE,{found:[null,null,null]});
+function huntHome(){ const n=hst.found.filter(Boolean).length; const c=$('huntCard'); if(!c) return; c.classList.toggle('won',n===3); $('huntTag').textContent= n===3?'✓ بردتەوە': n?`${kd(n)} لە ٣`:'🏆 خەڵات'; }
+function startHunt(){ stopAll(); show('s-hunt');
+  $('hCodes').innerHTML=HCODES.map((c,i)=>`<div class="hcode" id="hc${i}"><div class="htick" id="ht${i}">${c.n}</div><div class="hbody"><div class="hlabel">کۆدی ${c.n}</div>
+    <div class="hrow"><input id="hin${i}" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="کۆدی ${c.n}"><button id="hb${i}">پشکنین</button></div><div class="hfound" id="hf${i}"></div><div class="hmsg" id="hm${i}"></div></div></div>`).join('');
+  HCODES.forEach((c,i)=>{ const inp=$('hin'+i); inp.addEventListener('input',()=>{ const v=toLatin(inp.value).slice(0,4); if(inp.value!==v) inp.value=v; $('hm'+i).textContent=''; if(v.length===4) hCheck(i); }); inp.addEventListener('keydown',e=>{ if(e.key==='Enter') hCheck(i); }); $('hb'+i).onclick=()=>hCheck(i); });
+  hPaint(); }
+function hPaint(){ let n=0; HCODES.forEach((c,i)=>{ const d=!!hst.found[i]; if(d) n++; $('hc'+i).classList.toggle('done',d); $('ht'+i).textContent=d?'✓':c.n; if(d) $('hf'+i).textContent=hst.found[i]; });
+  $('hBar').style.width=(n/3*100)+'%'; $('hPct').textContent=kd(n)+' لە ٣'; $('hWin').style.display=n===3?'block':'none'; return n; }
+function hShake(i){ const el=$('hc'+i); el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); if(navigator.vibrate) navigator.vibrate(120); }
+function hCheck(i){ unlock(); const inp=$('hin'+i), v=toLatin(inp.value), m=$('hm'+i);
+  if(v.length!==4){ m.className='hmsg bad'; m.textContent='کۆدەکە دەبێت ٤ ژمارە بێت.'; hShake(i); return; }
+  if(fnv('zak-'+v)===HCODES[i].h){ hst.found[i]=v; save(HSTORE,hst); m.textContent=''; sfx.good(); const r=$('hc'+i).getBoundingClientRect(); boom(r.left+40,r.top+r.height/2,40); inp.blur();
+    if(hPaint()===3){ if(!hst.win){ hst.win={id:'XM-'+Math.random().toString(36).slice(2,7).toUpperCase(),at:Date.now()}; save(HSTORE,hst); } setTimeout(hShowWin,600); } }
+  else { sfx.bad(); hShake(i); m.className='hmsg bad'; m.textContent='هەڵەیە، دووبارە هەوڵ بدەرەوە ❌'; inp.select(); } }
+function hShowWin(){ const w=hst.win, d=new Date(w.at); const ds=kd(d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' · '+d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'));
+  openOv(`<div class="e">🏆</div><h2>پیرۆزە! <span style="color:var(--gold2)">بردتەوە!</span></h2><p>هەر ٣ کۆدەکەت دۆزییەوە 🎉<br><b style="color:var(--cream)">سکرینشۆتی ئەم پەڕەیە بگرە و پیشانی گۆشەی زاک ئەیجنسی (Zak Agency) بدە.</b></p>
+    <div class="hticket">ژمارەی بردنەوە: <b dir="ltr">${w.id}</b><br>${ds}<div class="ck"><span>✓ ${hst.found[0]}</span><span>✓ ${hst.found[1]}</span><span>✓ ${hst.found[2]}</span></div></div><button class="btn" id="o1">باشە</button>`,{o1:closeOv});
+  boom(); setTimeout(()=>boom(innerWidth*.25,innerHeight*.3,90),300); setTimeout(()=>boom(innerWidth*.75,innerHeight*.3,90),600); rain(260); sfx.jingle(); }
+$('hWin').onclick=()=>{ unlock(); hShowWin(); };
 
 home();
 window.__ph={ startWord, startCatch, startTower, startPuz, get wWord(){ return wWord; }, get pzOrder(){ return pzOrder; }, get tItems(){ return tItems; }, get sSeq(){ return sSeq; }, get sInput(){ return sInput; } };
