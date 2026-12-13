@@ -103,6 +103,15 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
 .xog button{border:0;border-radius:14px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1.5px rgba(232,184,74,.45);font-size:clamp(26px,9vw,56px);line-height:1;cursor:pointer;padding:0}
 .xog.n5 button{font-size:clamp(20px,6.5vw,38px);border-radius:10px}
 .xog button.w{background:rgba(232,184,74,.4);box-shadow:inset 0 0 0 3px var(--gold2);animation:pop .4s}
+.mq{width:100%;margin-top:14px;background:var(--cream);color:#2c2420;border-radius:22px;padding:22px 10px;font:900 clamp(40px,13vw,58px) "Noto Sans Arabic";direction:ltr;unicode-bidi:bidi-override;letter-spacing:1px}
+.mq.ok{animation:flashok .35s}.mq.bad{animation:shk .35s;background:#f4c4bf}
+@keyframes flashok{50%{background:#c9f2d3}} @keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:14px}
+.mopts button{height:76px;border:1.5px solid rgba(232,184,74,.5);border-radius:18px;background:rgba(255,255,255,.08);color:var(--cream);font:900 30px "Noto Sans Arabic";cursor:pointer}
+.mopts button:active{transform:scale(.96)}
+.mstat{width:100%;display:flex;justify-content:space-between;margin-top:12px;font:800 15px "Noto Sans Arabic";color:var(--muted)}.mstat b{color:var(--gold2);font-size:20px}
+.mclock{font:900 34px "Noto Kufi Arabic";color:var(--cream)}.mclock.low{color:#ff8a80}
+.mpen{position:absolute;font:900 22px "Noto Kufi Arabic";color:#ff8a80;animation:rise .9s forwards;pointer-events:none}@keyframes rise{to{transform:translateY(-30px);opacity:0}}
 /* overlay */
 .ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,20,.78)}.ov.on{display:flex}
 .card{width:100%;max-width:380px;background:linear-gradient(170deg,#1d3354,#0e1a2b);border:2px solid var(--gold);border-radius:24px;padding:22px 18px;text-align:center;animation:in .3s}
@@ -128,6 +137,7 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
   <div class="games">
     <button class="gc adult" data-go="trivia"><span class="ic">🧠</span><b>پرسیارەکانی کریسمس</b><small>١٠ پرسیاری قورس — ١٥ چرکە بۆ هەر پرسیارێک</small><span class="best" id="b-trivia"></span></button>
     <button class="gc adult" data-go="simon"><span class="ic">🔔</span><b>زەنگەکان لەبیر بکە</b><small>ڕیزبەندیی زەنگەکان دووبارە بکەرەوە</small><span class="best" id="b-simon"></span></button>
+    <button class="gc adult" data-go="math"><span class="ic">➗</span><b>ژمێریاری خێرا</b><small>٦٠ چرکە — هەر هەڵەیەک ٣ چرکە کەم دەکاتەوە</small><span class="best" id="b-math"></span></button>
     <button class="gc adult" data-go="xo2"><span class="ic">🎅</span><b>ئێکس ئۆی دوو یاریزان</b><small>یاریزانی ١ 🎅 بەرامبەر یاریزانی ٢ ⛄ — ٣×٣ یان ٥×٥</small><span class="best" id="b-xo2"></span></button>
   </div>
   <p class="foot">کریسمس و سەری ساڵتان پیرۆز · بازاڕی کریسمسی ڤۆگ</p>
@@ -147,6 +157,17 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
   <div class="bells"><button class="bell b0" data-b="0">🔔</button><button class="bell b1" data-b="1">🎄</button><button class="bell b2" data-b="2">⭐</button><button class="bell b3" data-b="3">❄️</button></div>
   <div class="smsg" id="sMsg"></div>
   <button class="btn" id="sGo" style="max-width:360px">دەستپێبکە ▶</button>
+</section>
+
+<section class="scr" id="s-math">
+  <div class="top"><button class="back" data-home>→ یارییەکان</button><div class="chip" id="mLvl">ئاست ١</div></div>
+  <div class="t2">ژمێریاری خێرا</div>
+  <div class="timer" style="height:10px;margin-top:6px"><i id="mBar" style="width:100%"></i></div>
+  <div class="mstat" style="position:relative"><span>ڕاست: <b id="mScore">٠</b></span><span class="mclock" id="mClock">٦٠</span><span>زنجیرە: <b id="mStreak">٠</b></span></div>
+  <div class="mq" id="mQ">؟</div>
+  <div class="mopts" id="mOpts"></div>
+  <p class="lead" style="font-size:12.5px;margin-top:12px">وەڵامی ڕاست هەڵبژێرە. پرسیارەکان وردە وردە قورستر دەبن. هەر هەڵەیەک ٣ چرکە لە کاتەکەت کەم دەکاتەوە!</p>
+  <button class="btn" id="mGo" style="max-width:400px">دەستپێبکە ▶</button>
 </section>
 
 <section class="scr" id="s-xo2">
@@ -212,8 +233,8 @@ let stopFns=[];
 function show(id){ document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id)); scrollTo(0,0); closeOv(); if(id==='s-home') home(); }
 function stopAll(){ stopFns.forEach(f=>f()); stopFns=[]; }
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{ stopAll(); show('s-home'); });
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ unlock(); ({word:startWord,catch:startCatch,tower:startTower,puz:startPuz,trivia:startTrivia,simon:startSimon,xo2:startXo2})[b.dataset.go](); });
-function home(){ $('b-word').textContent=best.word?`بردنەوە: ${kd(best.word)}`:'یاریی نوێ'; $('b-catch').textContent=best.catch?`باشترین: ${kd(best.catch)}`:'یاریی نوێ'; $('b-tower').textContent=best.tower?`بەرزترین: ${kd(best.tower)}`:'یاریی نوێ'; $('b-puz').textContent=best.puz?`باشترین: ${kd(best.puz)} جووڵە`:'یاریی نوێ'; $('b-trivia').textContent=best.trivia!=null?`باشترین: ${kd(best.trivia)} لە ١٠`:'یاریی نوێ'; $('b-simon').textContent=best.simon?`باشترین: ئاستی ${kd(best.simon)}`:'یاریی نوێ'; $('b-xo2').textContent='دوو یاریزان لەسەر یەک مۆبایل'; }
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ unlock(); ({word:startWord,catch:startCatch,tower:startTower,puz:startPuz,trivia:startTrivia,simon:startSimon,xo2:startXo2,math:startMath})[b.dataset.go](); });
+function home(){ $('b-word').textContent=best.word?`بردنەوە: ${kd(best.word)}`:'یاریی نوێ'; $('b-catch').textContent=best.catch?`باشترین: ${kd(best.catch)}`:'یاریی نوێ'; $('b-tower').textContent=best.tower?`بەرزترین: ${kd(best.tower)}`:'یاریی نوێ'; $('b-puz').textContent=best.puz?`باشترین: ${kd(best.puz)} جووڵە`:'یاریی نوێ'; $('b-trivia').textContent=best.trivia!=null?`باشترین: ${kd(best.trivia)} لە ١٠`:'یاریی نوێ'; $('b-simon').textContent=best.simon?`باشترین: ئاستی ${kd(best.simon)}`:'یاریی نوێ'; $('b-math').textContent=best.math?`باشترین: ${kd(best.math)} وەڵام`:'یاریی نوێ'; $('b-xo2').textContent='دوو یاریزان لەسەر یەک مۆبایل'; }
 function openOv(html,h){ $('ovc').innerHTML=html; $('ov').classList.add('on'); for(const k in h){ const el=$(k); if(el) el.onclick=h[k]; } }
 function closeOv(){ $('ov').classList.remove('on'); }
 const resBtns=(again)=>`<button class="btn" id="o1">${again}</button><button class="btn ghost" id="o2">گەڕانەوە بۆ یارییەکان</button>`;
@@ -376,6 +397,36 @@ document.querySelectorAll('.bell').forEach(b=>b.onpointerdown=e=>{ e.preventDefa
   if(i!==sSeq[sPos]){ sInput=false; sfx.bad(); const lv=sLevel-1, nb=!best.simon||lv>best.simon; if(nb&&lv>0){ best.simon=lv; save('vg_phone_best',best); } if(lv>=5){ boom(); rain(); sfx.jingle(); }
     sTO.push(setTimeout(()=>openOv(`<div class="e">🔔</div><h2>${nb&&lv>0?'باشترین ئاستی نوێ! 🏆':'هەڵە بوو!'}</h2><p>تۆ <b style="color:var(--gold2);font-size:26px">${kd(lv)}</b> ئاستت تەواو کرد<br>باشترین: ${kd(best.simon||0)}</p>${resBtns('دووبارە یاری بکە')}`,{o1:()=>{ closeOv(); startSimon(); },o2:()=>show('s-home')}),500)); return; }
   sPos++; if(sPos===sSeq.length){ sInput=false; $('sMsg').textContent='ڕاستە! ✨'; const r=b.getBoundingClientRect(); boom(r.left+r.width/2,r.top+r.height/2,20); sTO.push(setTimeout(sNext,900)); } });
+
+/* ===== 7. SPEED MATHS ===== */
+const MS=60; let mEnd=0, mTimer=null, mRun=false, mScore=0, mStreak=0, mAns=0, mLvl=1, mWrong=0, mLock=false;
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const kx=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/-/g,'−');
+function mMake(){ const L=mLvl, ops=L<=1?['+','-']:L<=2?['+','-','×']:['+','-','×','÷']; const op=ops[ri(0,ops.length-1)]; let a,b,ans;
+  if(op==='+'){ a=ri(L<=1?8:15+L*8,L<=1?60:60+L*40); b=ri(L<=1?5:12+L*5,L<=1?40:50+L*30); ans=a+b; }
+  else if(op==='-'){ a=ri(L<=1?20:40+L*10,L<=1?90:120+L*50); b=ri(5,a-3); ans=a-b; }
+  else if(op==='×'){ a=ri(L<=2?3:6,L<=2?12:9+L*2); b=ri(L<=2?3:6,L<=3?12:15); ans=a*b; }
+  else { b=ri(3,L<=3?12:15); ans=ri(3,L<=3?12:15+L); a=b*ans; }
+  const set=new Set([ans]); const cands=[ans+1,ans-1,ans+2,ans-2,ans+10,ans-10,ans+b,ans-b,(ans%10)*10+Math.floor(ans/10)%10+Math.floor(ans/100)*100];
+  for(const c of shuffle(cands)){ if(set.size>=4) break; if(c>0&&c!==ans) set.add(c); } while(set.size<4) set.add(ans+ri(3,20));
+  return {txt:`${a} ${op} ${b}`, ans, opts:shuffle([...set])}; }
+function startMath(){ stopAll(); show('s-math'); mRun=false; mScore=0; mStreak=0; mLvl=1; mWrong=0; $('mQ').textContent='؟'; $('mOpts').innerHTML=''; $('mGo').style.display='block'; mStat(); $('mClock').textContent=kx(MS); $('mBar').style.width='100%';
+  stopFns.push(()=>{ mRun=false; clearInterval(mTimer); }); }
+$('mGo').onclick=()=>{ unlock(); $('mGo').style.display='none'; mRun=true; mScore=0; mStreak=0; mLvl=1; mWrong=0; mEnd=Date.now()+MS*1000; clearInterval(mTimer);
+  mTimer=setInterval(()=>{ const left=Math.max(0,(mEnd-Date.now())/1000); $('mClock').textContent=kx(Math.ceil(left)); $('mClock').classList.toggle('low',left<=10); $('mBar').style.width=(left/MS*100)+'%'; if(left<=0) mFinish(); },100); mNext(); };
+function mStat(){ $('mScore').textContent=kx(mScore); $('mStreak').textContent=kx(mStreak); $('mLvl').textContent='ئاست '+kx(mLvl); }
+function mNext(){ const q=mMake(); mAns=q.ans; mLock=false; $('mQ').textContent=kx(q.txt)+' = ?'; $('mOpts').innerHTML=q.opts.map(v=>`<button data-v="${v}">${kx(v)}</button>`).join(''); $('mOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>mPick(+b.dataset.v,b)); }
+function mPick(v,b){ if(!mRun||mLock) return; const Q=$('mQ'); Q.classList.remove('ok','bad'); void Q.offsetWidth;
+  if(v===mAns){ mScore++; mStreak++; Q.classList.add('ok'); sfx.pop(); if(mStreak%5===0){ const r=Q.getBoundingClientRect(); boom(r.left+r.width/2,r.top+r.height/2,30); sfx.good(); }
+    mLvl=1+Math.floor(mScore/5); mStat(); mNext(); }
+  else { mStreak=0; mWrong++; mEnd-=3000; Q.classList.add('bad'); sfx.bad(); navigator.vibrate&&navigator.vibrate(80); b.style.background='rgba(224,72,63,.45)'; mLock=true;
+    const p=document.createElement('span'); p.className='mpen'; p.textContent='−٣ چرکە'; p.style.left='50%'; p.style.top='-6px'; p.style.transform='translateX(-50%)'; $('mClock').parentElement.appendChild(p); setTimeout(()=>p.remove(),900);
+    mStat(); setTimeout(()=>{ if(mRun) mNext(); },350); } }
+function mFinish(){ if(!mRun) return; mRun=false; clearInterval(mTimer); $('mClock').textContent=kx(0); $('mBar').style.width='0%'; const nb=!best.math||mScore>best.math; if(nb&&mScore>0){ best.math=mScore; save('vg_phone_best',best); }
+  if(mScore>=10){ boom(); rain(); } sfx.jingle();
+  const title= nb&&mScore>0?'باشترین ئەنجامی نوێ! 🏆': mScore>=20?'مێشکێکی خێرات هەیە! 🧠': mScore>=10?'ئافەرین! 🎉':'کات تەواو بوو!';
+  openOv(`<div class="e">➗</div><h2>${title}</h2><p><b style="color:var(--gold2);font-size:32px">${kx(mScore)}</b> وەڵامی ڕاست<br>هەڵە: ${kx(mWrong)} · گەیشتیتە ئاستی ${kx(mLvl)}<br>باشترین: ${kx(best.math||0)}</p>${resBtns('دووبارە یاری بکە')}`,{o1:()=>{ closeOv(); startMath(); $('mGo').onclick(); },o2:()=>show('s-home')}); }
+window.__math={ get ans(){ return mAns; }, finish:()=>{ mEnd=Date.now(); } };
 
 /* ===== 8. TWO-PLAYER X-O ===== */
 const XP=['','🎅','⛄']; let xN=3, xNeed=3, xB=[], xTurn=1, xFirst=1, xOver=false, xSc=[0,0,0], xGame=1;
