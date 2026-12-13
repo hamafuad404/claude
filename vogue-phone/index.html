@@ -137,7 +137,7 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
   <div class="games">
     <button class="gc adult" data-go="trivia"><span class="ic">🧠</span><b>پرسیارەکانی کریسمس</b><small>١٠ پرسیاری قورس — ١٥ چرکە بۆ هەر پرسیارێک</small><span class="best" id="b-trivia"></span></button>
     <button class="gc adult" data-go="simon"><span class="ic">🔔</span><b>زەنگەکان لەبیر بکە</b><small>ڕیزبەندیی زەنگەکان دووبارە بکەرەوە</small><span class="best" id="b-simon"></span></button>
-    <button class="gc adult" data-go="math"><span class="ic">➗</span><b>ژمێریاری خێرا</b><small>٦٠ چرکە — هەر هەڵەیەک ٣ چرکە کەم دەکاتەوە</small><span class="best" id="b-math"></span></button>
+    <button class="gc adult" data-go="math"><span class="ic">➗</span><b>ژمێریاری خێرا</b><small>١٥ پرسیار — ٢٠ چرکە بۆ هەر پرسیارێک</small><span class="best" id="b-math"></span></button>
     <button class="gc adult" data-go="xo2"><span class="ic">🎅</span><b>ئێکس ئۆی دوو یاریزان</b><small>یاریزانی ١ 🎅 بەرامبەر یاریزانی ٢ ⛄ — ٣×٣ یان ٥×٥</small><span class="best" id="b-xo2"></span></button>
   </div>
   <p class="foot">کریسمس و سەری ساڵتان پیرۆز · بازاڕی کریسمسی ڤۆگ</p>
@@ -163,10 +163,10 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
   <div class="top"><button class="back" data-home>→ یارییەکان</button><div class="chip" id="mLvl">ئاست ١</div></div>
   <div class="t2">ژمێریاری خێرا</div>
   <div class="timer" style="height:10px;margin-top:6px"><i id="mBar" style="width:100%"></i></div>
-  <div class="mstat" style="position:relative"><span>ڕاست: <b id="mScore">٠</b></span><span class="mclock" id="mClock">٦٠</span><span>زنجیرە: <b id="mStreak">٠</b></span></div>
+  <div class="mstat" style="position:relative"><span>ڕاست: <b id="mScore">٠</b></span><span class="mclock" id="mClock">٢٠</span><span>پرسیار: <b id="mNum">١</b> لە ١٥</span></div>
   <div class="mq" id="mQ">؟</div>
   <div class="mopts" id="mOpts"></div>
-  <p class="lead" style="font-size:12.5px;margin-top:12px">وەڵامی ڕاست هەڵبژێرە. پرسیارەکان وردە وردە قورستر دەبن. هەر هەڵەیەک ٣ چرکە لە کاتەکەت کەم دەکاتەوە!</p>
+  <p class="lead" style="font-size:12.5px;margin-top:12px">١٥ پرسیار، ٢٠ چرکە بۆ هەر یەکێک. پرسیارەکان وردە وردە قورستر دەبن. ئەگەر کات تەواو بێت، پرسیارەکە بە هەڵە دادەنرێت!</p>
   <button class="btn" id="mGo" style="max-width:400px">دەستپێبکە ▶</button>
 </section>
 
@@ -234,7 +234,7 @@ function show(id){ document.querySelectorAll('.scr').forEach(s=>s.classList.togg
 function stopAll(){ stopFns.forEach(f=>f()); stopFns=[]; }
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>{ stopAll(); show('s-home'); });
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ unlock(); ({word:startWord,catch:startCatch,tower:startTower,puz:startPuz,trivia:startTrivia,simon:startSimon,xo2:startXo2,math:startMath})[b.dataset.go](); });
-function home(){ $('b-word').textContent=best.word?`بردنەوە: ${kd(best.word)}`:'یاریی نوێ'; $('b-catch').textContent=best.catch?`باشترین: ${kd(best.catch)}`:'یاریی نوێ'; $('b-tower').textContent=best.tower?`بەرزترین: ${kd(best.tower)}`:'یاریی نوێ'; $('b-puz').textContent=best.puz?`باشترین: ${kd(best.puz)} جووڵە`:'یاریی نوێ'; $('b-trivia').textContent=best.trivia!=null?`باشترین: ${kd(best.trivia)} لە ١٠`:'یاریی نوێ'; $('b-simon').textContent=best.simon?`باشترین: ئاستی ${kd(best.simon)}`:'یاریی نوێ'; $('b-math').textContent=best.math?`باشترین: ${kd(best.math)} وەڵام`:'یاریی نوێ'; $('b-xo2').textContent='دوو یاریزان لەسەر یەک مۆبایل'; }
+function home(){ $('b-word').textContent=best.word?`بردنەوە: ${kd(best.word)}`:'یاریی نوێ'; $('b-catch').textContent=best.catch?`باشترین: ${kd(best.catch)}`:'یاریی نوێ'; $('b-tower').textContent=best.tower?`بەرزترین: ${kd(best.tower)}`:'یاریی نوێ'; $('b-puz').textContent=best.puz?`باشترین: ${kd(best.puz)} جووڵە`:'یاریی نوێ'; $('b-trivia').textContent=best.trivia!=null?`باشترین: ${kd(best.trivia)} لە ١٠`:'یاریی نوێ'; $('b-simon').textContent=best.simon?`باشترین: ئاستی ${kd(best.simon)}`:'یاریی نوێ'; $('b-math').textContent=best.math?`باشترین: ${kd(best.math)} لە ١٥`:'یاریی نوێ'; $('b-xo2').textContent='دوو یاریزان لەسەر یەک مۆبایل'; }
 function openOv(html,h){ $('ovc').innerHTML=html; $('ov').classList.add('on'); for(const k in h){ const el=$(k); if(el) el.onclick=h[k]; } }
 function closeOv(){ $('ov').classList.remove('on'); }
 const resBtns=(again)=>`<button class="btn" id="o1">${again}</button><button class="btn ghost" id="o2">گەڕانەوە بۆ یارییەکان</button>`;
@@ -399,7 +399,7 @@ document.querySelectorAll('.bell').forEach(b=>b.onpointerdown=e=>{ e.preventDefa
   sPos++; if(sPos===sSeq.length){ sInput=false; $('sMsg').textContent='ڕاستە! ✨'; const r=b.getBoundingClientRect(); boom(r.left+r.width/2,r.top+r.height/2,20); sTO.push(setTimeout(sNext,900)); } });
 
 /* ===== 7. SPEED MATHS ===== */
-const MS=60; let mEnd=0, mTimer=null, mRun=false, mScore=0, mStreak=0, mAns=0, mLvl=1, mWrong=0, mLock=false;
+const MS=20, MQN=15; let mEnd=0, mTimer=null, mRun=false, mScore=0, mStreak=0, mAns=0, mLvl=1, mWrong=0, mLock=false, mQi=0, mLog=[];
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const kx=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace(/-/g,'−');
 function mMake(){ const L=mLvl, ops=L<=1?['+','-']:L<=2?['+','-','×']:['+','-','×','÷']; const op=ops[ri(0,ops.length-1)]; let a,b,ans;
@@ -410,24 +410,24 @@ function mMake(){ const L=mLvl, ops=L<=1?['+','-']:L<=2?['+','-','×']:['+','-',
   const set=new Set([ans]); const cands=[ans+1,ans-1,ans+2,ans-2,ans+10,ans-10,ans+b,ans-b,(ans%10)*10+Math.floor(ans/10)%10+Math.floor(ans/100)*100];
   for(const c of shuffle(cands)){ if(set.size>=4) break; if(c>0&&c!==ans) set.add(c); } while(set.size<4) set.add(ans+ri(3,20));
   return {txt:`${a} ${op} ${b}`, ans, opts:shuffle([...set])}; }
-function startMath(){ stopAll(); show('s-math'); mRun=false; mScore=0; mStreak=0; mLvl=1; mWrong=0; $('mQ').textContent='؟'; $('mOpts').innerHTML=''; $('mGo').style.display='block'; mStat(); $('mClock').textContent=kx(MS); $('mBar').style.width='100%';
+function startMath(){ stopAll(); show('s-math'); mRun=false; mScore=0; mQi=0; mLvl=1; mWrong=0; mLog=[]; $('mQ').textContent='؟'; $('mOpts').innerHTML=''; $('mGo').style.display='block'; mStat(); $('mClock').textContent=kx(MS); $('mClock').classList.remove('low'); $('mBar').style.width='100%';
   stopFns.push(()=>{ mRun=false; clearInterval(mTimer); }); }
-$('mGo').onclick=()=>{ unlock(); $('mGo').style.display='none'; mRun=true; mScore=0; mStreak=0; mLvl=1; mWrong=0; mEnd=Date.now()+MS*1000; clearInterval(mTimer);
-  mTimer=setInterval(()=>{ const left=Math.max(0,(mEnd-Date.now())/1000); $('mClock').textContent=kx(Math.ceil(left)); $('mClock').classList.toggle('low',left<=10); $('mBar').style.width=(left/MS*100)+'%'; if(left<=0) mFinish(); },100); mNext(); };
-function mStat(){ $('mScore').textContent=kx(mScore); $('mStreak').textContent=kx(mStreak); $('mLvl').textContent='ئاست '+kx(mLvl); }
-function mNext(){ const q=mMake(); mAns=q.ans; mLock=false; $('mQ').textContent=kx(q.txt)+' = ?'; $('mOpts').innerHTML=q.opts.map(v=>`<button data-v="${v}">${kx(v)}</button>`).join(''); $('mOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>mPick(+b.dataset.v,b)); }
-function mPick(v,b){ if(!mRun||mLock) return; const Q=$('mQ'); Q.classList.remove('ok','bad'); void Q.offsetWidth;
-  if(v===mAns){ mScore++; mStreak++; Q.classList.add('ok'); sfx.pop(); if(mStreak%5===0){ const r=Q.getBoundingClientRect(); boom(r.left+r.width/2,r.top+r.height/2,30); sfx.good(); }
-    mLvl=1+Math.floor(mScore/5); mStat(); mNext(); }
-  else { mStreak=0; mWrong++; mEnd-=3000; Q.classList.add('bad'); sfx.bad(); navigator.vibrate&&navigator.vibrate(80); b.style.background='rgba(224,72,63,.45)'; mLock=true;
-    const p=document.createElement('span'); p.className='mpen'; p.textContent='−٣ چرکە'; p.style.left='50%'; p.style.top='-6px'; p.style.transform='translateX(-50%)'; $('mClock').parentElement.appendChild(p); setTimeout(()=>p.remove(),900);
-    mStat(); setTimeout(()=>{ if(mRun) mNext(); },350); } }
-function mFinish(){ if(!mRun) return; mRun=false; clearInterval(mTimer); $('mClock').textContent=kx(0); $('mBar').style.width='0%'; const nb=!best.math||mScore>best.math; if(nb&&mScore>0){ best.math=mScore; save('vg_phone_best',best); }
+$('mGo').onclick=()=>{ unlock(); $('mGo').style.display='none'; mRun=true; mScore=0; mQi=0; mLvl=1; mWrong=0; mLog=[]; mNext(); };
+function mStat(){ $('mScore').textContent=kx(mScore); $('mNum').textContent=kx(Math.min(mQi+1,MQN)); $('mLvl').textContent='ئاست '+kx(mLvl); }
+function mNext(){ mLvl=1+Math.floor(mQi/3); const q=mMake(); mAns=q.ans; mLock=false; $('mQ').classList.remove('ok','bad'); $('mQ').style.cssText=''; $('mQ').textContent=kx(q.txt)+' = ?'; mLog[mQi]={q:q.txt,ans:q.ans,ok:false};
+  $('mOpts').innerHTML=q.opts.map(v=>`<button data-v="${v}">${kx(v)}</button>`).join(''); $('mOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>mPick(+b.dataset.v,b)); mStat();
+  mEnd=Date.now()+MS*1000; clearInterval(mTimer); mTimer=setInterval(()=>{ const left=Math.max(0,(mEnd-Date.now())/1000); $('mClock').textContent=kx(Math.ceil(left)); $('mClock').classList.toggle('low',left<=5); $('mBar').style.width=(left/MS*100)+'%'; if(left<=0) mPick(null,null); },100); }
+function mPick(v,b){ if(!mRun||mLock) return; mLock=true; clearInterval(mTimer); const Q=$('mQ'); Q.classList.remove('ok','bad'); void Q.offsetWidth;
+  const ok=v===mAns; mLog[mQi].ok=ok;
+  $('mOpts').querySelectorAll('button').forEach(x=>{ if(+x.dataset.v===mAns) x.style.background='rgba(111,209,138,.45)'; });
+  if(ok){ mScore++; Q.classList.add('ok'); sfx.pop(); const r=Q.getBoundingClientRect(); boom(r.left+r.width/2,r.top+r.height/2,22); }
+  else { mWrong++; Q.classList.add('bad'); sfx.bad(); navigator.vibrate&&navigator.vibrate(80); if(b) b.style.background='rgba(224,72,63,.45)'; else { $('mQ').style.cssText='direction:rtl;unicode-bidi:normal;font-size:clamp(28px,9vw,40px)'; $('mQ').textContent='کات تەواو بوو! ⏰'; } }
+  mStat(); setTimeout(()=>{ if(!mRun) return; mQi++; if(mQi>=MQN) mFinish(); else mNext(); }, ok?450:1100); }
+function mFinish(){ if(!mRun) return; mRun=false; clearInterval(mTimer); const nb=!best.math||mScore>best.math; if(nb&&mScore>0){ best.math=mScore; save('vg_phone_best',best); }
   if(mScore>=10){ boom(); rain(); } sfx.jingle();
-  const title= nb&&mScore>0?'باشترین ئەنجامی نوێ! 🏆': mScore>=20?'مێشکێکی خێرات هەیە! 🧠': mScore>=10?'ئافەرین! 🎉':'کات تەواو بوو!';
-  openOv(`<div class="e">➗</div><h2>${title}</h2><p><b style="color:var(--gold2);font-size:32px">${kx(mScore)}</b> وەڵامی ڕاست<br>هەڵە: ${kx(mWrong)} · گەیشتیتە ئاستی ${kx(mLvl)}<br>باشترین: ${kx(best.math||0)}</p>${resBtns('دووبارە یاری بکە')}`,{o1:()=>{ closeOv(); startMath(); $('mGo').onclick(); },o2:()=>show('s-home')}); }
-window.__math={ get ans(){ return mAns; }, finish:()=>{ mEnd=Date.now(); } };
-
+  const title= mScore===MQN?'هەمووی ڕاست بوو! 🏆': nb&&mScore>0?'باشترین ئەنجامی نوێ! 🏆': mScore>=10?'ئافەرین! 🎉':'هەوڵێکی تر بدە!';
+  openOv(`<div class="e">➗</div><h2>${title}</h2><p><b style="color:var(--gold2);font-size:32px">${kx(mScore)}</b> لە ${kx(MQN)} وەڵامی ڕاست<br>باشترین: ${kx(best.math||0)} لە ${kx(MQN)}</p>${resBtns('دووبارە یاری بکە')}`,{o1:()=>{ closeOv(); startMath(); $('mGo').onclick(); },o2:()=>show('s-home')}); }
+window.__math={ get ans(){ return mAns; }, timeout:()=>{ mEnd=Date.now(); } };
 /* ===== 8. TWO-PLAYER X-O ===== */
 const XP=['','🎅','⛄']; let xN=3, xNeed=3, xB=[], xTurn=1, xFirst=1, xOver=false, xSc=[0,0,0], xGame=1;
 document.querySelectorAll('#xSize button').forEach(b=>b.onclick=()=>{ xN=+b.dataset.n; xNeed=xN===3?3:4; document.querySelectorAll('#xSize button').forEach(x=>x.classList.toggle('on',x===b)); xSc=[0,0,0]; xGame=1; xFirst=1; xRound(); });
