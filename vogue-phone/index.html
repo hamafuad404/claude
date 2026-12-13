@@ -147,6 +147,9 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
 .stop.locked{opacity:.45}.stop.done{border-color:var(--ok);background:linear-gradient(160deg,rgba(63,164,90,.3),rgba(63,164,90,.1))}
 .stop .sh{display:flex;justify-content:space-between;align-items:center;font:900 15px "Noto Kufi Arabic"}.stop .sh span{font-size:13px;color:var(--gold2)}
 .stop p{margin-top:6px;font:700 15.5px "Noto Sans Arabic";line-height:1.8}
+.symgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;direction:ltr}
+.symgrid button{height:56px;border:1.5px solid rgba(232,184,74,.5);border-radius:14px;background:rgba(0,0,0,.25);color:var(--cream);font:900 28px "Noto Sans Arabic",monospace;cursor:pointer}
+.symgrid button:active{transform:scale(.94)}.symgrid.wait button{opacity:.35;pointer-events:none}
 /* overlay */
 .ov{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(3,10,20,.78)}.ov.on{display:flex}
 .card{width:100%;max-width:380px;background:linear-gradient(170deg,#1d3354,#0e1a2b);border:2px solid var(--gold);border-radius:24px;padding:22px 18px;text-align:center;animation:in .3s}
@@ -246,7 +249,7 @@ h1{font:900 clamp(26px,8vw,34px) "Noto Kufi Arabic";line-height:1.45;margin-top:
   <div class="top"><button class="back" data-home>→ یارییەکان</button><div class="chip" id="rtChip">وێستگە ١ لە ٤</div></div>
   <div class="badge" style="margin-top:14px;font-size:54px">🗺️</div>
   <div class="t2">ڕاوی <span style="color:var(--gold2)">مەتەڵ</span></div>
-  <p class="lead">مەتەڵەکە بخوێنەرەوە و بڕۆ بۆ ئەو شوێنە. لەوێ پەڕەیەک هەیە کە کۆدێکی ٤ ژمارەیی لەسەرە — بینووسە بۆ کردنەوەی مەتەڵی داهاتوو!</p>
+  <p class="lead">مەتەڵەکە بخوێنەرەوە و بڕۆ بۆ ئەو شوێنە. لەوێ پەڕەیەک هەیە کە <b style="color:var(--gold2)">هێمایەکی</b> لەسەرە (وەک ؟ یان !) — هەمان هێما لێرە هەڵبژێرە بۆ کردنەوەی مەتەڵی داهاتوو!</p>
   <div class="hprog"><div class="hbar"><i id="rtBar"></i></div><div class="hpct" id="rtPct">٠ لە ٤</div></div>
   <div class="stops" id="rtStops"></div>
   <button class="btn" id="rtWin" style="display:none">🏆 خەڵاتەکەت — کرتە بکە بۆ پیشاندان</button>
@@ -566,21 +569,24 @@ $('lhWin').onclick=()=>{ unlock(); lhShowWin(); };
 
 /* ===== RIDDLE TRAIL (each answer unlocks the next riddle) ===== */
 // edit the riddles to match real places at the market; each stop's 4-digit code is stored as a hash
-const RT=[{n:'١',q:'لە کوێ دارێکی گەورەی ڕازاوە هەیە کە هەمووان وێنەی لەگەڵ دەگرن؟ 🎄',h:1406011826},{n:'٢',q:'شوێنێک کە ڕووناکی و مۆسیقای تێدایە و خەڵک لێی کۆدەبنەوە بۆ ئاهەنگ؟ 🎶',h:4179823963},{n:'٣',q:'لە سەرمای زستاندا، لە کوێ شتێکی گەرم و شیرین دەخۆیتەوە؟ ☕',h:219777237},{n:'٤',q:'کۆتا وێستگە: ئەو گۆشەیەی کە یاری و خەڵاتی تێدایە! 🎁',h:92348584}], RT_STORE='xmas_riddle_v1';
+const RT=[{n:'١',q:'لە کوێ دارێکی گەورەی ڕازاوە هەیە کە هەمووان وێنەی لەگەڵ دەگرن؟ 🎄',h:1222041603},{n:'٢',q:'شوێنێک کە ڕووناکی و مۆسیقای تێدایە و خەڵک لێی کۆدەبنەوە بۆ ئاهەنگ؟ 🎶',h:1188486365},{n:'٣',q:'لە سەرمای زستاندا، لە کوێ شتێکی گەرم و شیرین دەخۆیتەوە؟ ☕',h:634824938},{n:'٤',q:'کۆتا وێستگە: ئەو گۆشەیەی کە یاری و خەڵاتی تێدایە! 🎁',h:1071043032}], RT_STORE='xmas_riddle_v2', RT_SYMS=['?','!','@','&','#','*','%','$','+','='], RT_WAIT=30;
 let rt=load(RT_STORE,{done:0});
 function rtHome(){ const c=$('rtCard'); if(!c) return; c.classList.toggle('won',!!rt.win); $('rtTag').textContent= rt.win?'✓ بردتەوە': rt.done?`${kd(rt.done)} لە ${kd(RT.length)}`:'🏆 خەڵات'; }
 function startRiddle(){ stopAll(); show('s-riddle'); rtPaint(); }
 function rtPaint(){ const n=rt.done; $('rtBar').style.width=(n/RT.length*100)+'%'; $('rtPct').textContent=kd(n)+' لە '+kd(RT.length); $('rtChip').textContent= rt.win?'✓ تەواو':'وێستگە '+kd(Math.min(n+1,RT.length))+' لە '+kd(RT.length);
   $('rtStops').innerHTML=RT.map((s,i)=> i<n ? `<div class="stop done"><div class="sh">وێستگەی ${s.n} <span>✓ دۆزرایەوە</span></div><p>${s.q}</p></div>`
-    : i===n ? `<div class="stop"><div class="sh">وێستگەی ${s.n} <span>🔎 ئێستا</span></div><p>${s.q}</p><div class="hrow"><input id="rtIn" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" aria-label="کۆدی وێستگە"><button id="rtGo">پشکنین</button></div><div class="hmsg" id="rtMsg"></div></div>`
+    : i===n ? `<div class="stop"><div class="sh">وێستگەی ${s.n} <span>🔎 ئێستا</span></div><p>${s.q}</p><div class="symgrid" id="rtSyms">${RT_SYMS.map(x=>`<button data-s="${x}">${x}</button>`).join('')}</div><div class="hmsg" id="rtMsg"></div></div>`
     : `<div class="stop locked"><div class="sh">وێستگەی ${s.n} <span>🔒 داخراوە</span></div><p>مەتەڵەکە دوای دۆزینەوەی وێستگەی پێشوو دەکرێتەوە.</p></div>`).join('');
   $('rtWin').style.display=rt.win?'block':'none';
-  const inp=$('rtIn'); if(inp){ inp.addEventListener('input',()=>{ const v=toLatin(inp.value).slice(0,4); if(inp.value!==v) inp.value=v; $('rtMsg').textContent=''; if(v.length===4) rtCheck(); }); inp.addEventListener('keydown',e=>{ if(e.key==='Enter') rtCheck(); }); $('rtGo').onclick=rtCheck; } }
-function rtCheck(){ unlock(); const inp=$('rtIn'), v=toLatin(inp.value), m=$('rtMsg');
-  if(v.length!==4){ m.className='hmsg bad'; m.textContent='کۆدەکە دەبێت ٤ ژمارە بێت.'; sfx.bad(); return; }
-  if(fnv('zak-'+v)===RT[rt.done].h){ rt.done++; sfx.good(); const r=inp.getBoundingClientRect(); boom(r.left+r.width/2,r.top,40);
+  const g=$('rtSyms'); if(g){ g.querySelectorAll('button').forEach(b=>b.onclick=()=>rtCheck(b.dataset.s)); rtWaitTick(); } }
+let rtWaitT=null;
+function rtWaitTick(){ clearInterval(rtWaitT); const g=$('rtSyms'), m=$('rtMsg'); if(!g) return; const left=()=>Math.ceil(((rt.waitUntil||0)-Date.now())/1000);
+  const upd=()=>{ const s=left(); if(s>0){ g.classList.add('wait'); m.className='hmsg bad'; m.textContent='هەڵە بوو ❌ — '+kd(s)+' چرکە چاوەڕێ بکە'; } else { g.classList.remove('wait'); if(m.textContent.includes('چاوەڕێ')) m.textContent=''; clearInterval(rtWaitT); } };
+  upd(); if(left()>0) rtWaitT=setInterval(upd,250); }
+function rtCheck(sym){ unlock(); if((rt.waitUntil||0)>Date.now()) return;
+  if(fnv('zak-sym-'+sym)===RT[rt.done].h){ rt.done++; sfx.good(); const g=$('rtSyms'), r=g.getBoundingClientRect(); boom(r.left+r.width/2,r.top,40);
     if(rt.done>=RT.length){ rt.win={id:'RD-'+Math.random().toString(36).slice(2,7).toUpperCase(),at:Date.now()}; } save(RT_STORE,rt); rtPaint(); if(rt.win) setTimeout(rtShowWin,600); }
-  else { sfx.bad(); if(navigator.vibrate) navigator.vibrate(120); m.className='hmsg bad'; m.textContent='هەڵەیە، دووبارە هەوڵ بدەرەوە ❌'; inp.select(); } }
+  else { sfx.bad(); if(navigator.vibrate) navigator.vibrate(120); rt.waitUntil=Date.now()+RT_WAIT*1000; save(RT_STORE,rt); rtWaitTick(); } }
 function rtShowWin(){ winCard(rt.win,'هەموو '+kd(RT.length)+' وێستگەکەت دۆزییەوە 🗺️🎉',''); }
 $('rtWin').onclick=()=>{ unlock(); rtShowWin(); };
 
