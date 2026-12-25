@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>سێلفی لەگەڵ بابانۆئێل — بازاڕی کریسمسی ڤۆگ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800;900&family=Noto+Sans+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#0b1626;color:#fcf1e0;font-family:"Noto Sans Arabic",sans-serif;touch-action:none}
+canvas#stage{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+video{position:fixed;width:1px;height:1px;opacity:0;pointer-events:none}
+.ui{position:fixed;left:max(5vw,28px);top:50%;transform:translateY(-50%);display:flex;z-index:5}
+.shoot{white-space:nowrap;border:0;border-radius:999px;padding:2.2vh 5vh;font:900 clamp(20px,4.2vh,44px) "Noto Kufi Arabic";color:#5b1612;background:linear-gradient(135deg,#f6d27a,#e8b84a);box-shadow:0 0 0 6px rgba(246,210,122,.35),0 14px 40px rgba(0,0,0,.45);cursor:pointer;animation:pulse 1.6s ease-in-out infinite}
+.shoot:active{transform:scale(.96)}
+@keyframes pulse{50%{box-shadow:0 0 0 16px rgba(246,210,122,0),0 14px 40px rgba(0,0,0,.45)}}
+.frames{position:fixed;top:max(2.5vh,14px);left:50%;transform:translateX(-50%);display:flex;gap:1.2vh;z-index:5}
+.frames button{border:2px solid rgba(252,241,224,.4);background:rgba(11,22,38,.72);color:#fcf1e0;border-radius:999px;padding:1vh 2.4vh;font:800 clamp(13px,2vh,20px) "Noto Sans Arabic";cursor:pointer}
+.frames button.on{background:#e8b84a;color:#5b1612;border-color:#e8b84a}
+@media (orientation:portrait){ .ui{left:6vw;top:auto;bottom:16vh;transform:none} }
+#count{position:fixed;inset:0;display:none;place-items:center;z-index:8;pointer-events:none;font:900 34vh "Noto Kufi Arabic";color:#fff;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+#result{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:2.4vh;z-index:10;background:rgba(5,10,20,.86)}
+#result.on{display:flex}
+#result h2{font:900 clamp(22px,5vh,52px) "Noto Kufi Arabic";color:#f6d27a}
+.polaroid{background:#fff;padding:1.4vh 1.4vh 5vh;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:rotate(-2deg);animation:drop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes drop{from{transform:translateY(-40vh) rotate(-12deg);opacity:0}}
+.polaroid img{display:block;max-width:78vw;max-height:62vh;border-radius:3px}
+.polaroid p{color:#5b1612;text-align:center;font:800 clamp(14px,2.6vh,26px) "Noto Kufi Arabic";margin-top:1vh}
+.rbtns{display:flex;gap:2vh}
+.rbtns button{border:0;border-radius:999px;padding:1.8vh 4vh;font:900 clamp(16px,3vh,30px) "Noto Kufi Arabic";cursor:pointer}
+.rbtns .save{background:linear-gradient(135deg,#f6d27a,#e8b84a);color:#5b1612}
+.rbtns .again{background:rgba(252,241,224,.12);color:#fcf1e0;border:2px solid rgba(252,241,224,.4)}
+.auto{font-size:clamp(12px,1.8vh,18px);color:rgba(252,241,224,.6)}
+#nocam{position:fixed;inset:0;display:none;place-items:center;z-index:20;background:#0b1626;text-align:center;padding:5vh;font:800 clamp(16px,3vh,30px) "Noto Kufi Arabic";line-height:1.8}
+#help{position:fixed;left:12px;bottom:8px;font-size:12px;color:rgba(252,241,224,.45);z-index:4;direction:rtl}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<video id="v" playsinline muted></video>
+<div class="frames" id="frames"><button data-f="0" class="on">🎄 کلاسیک</button><button data-f="1">❄️ بەفرین</button><button data-f="2">✨ زێڕین</button></div>
+<div class="ui"><button class="shoot" id="shoot">📸 سێلفی بگرە</button></div>
+<div id="count"></div><div id="flash"></div>
+<div id="result"><h2>🎅 سێلفییەکەت ئامادەیە!</h2><div class="polaroid"><img id="photo" alt="سێلفی لەگەڵ بابانۆئێل"><p>کریسمس و سەری ساڵتان پیرۆز 🎄</p></div>
+  <div class="rbtns"><button class="save" id="save">💾 پاشەکەوتکردن</button><button class="again" id="again">📸 سێلفییەکی تر</button></div><div class="auto" id="auto"></div></div>
+<div id="nocam">📷 کامێرا نەدۆزرایەوە.<br>تکایە ڕێگە بە کامێرا بدە و پەڕەکە نوێ بکەرەوە.</div>
+<div id="help">F شاشەی پڕ · M ئاوێنە · Space سێلفی</div>
+
+<script>
+(function(){
+const cv=document.getElementById('stage'), ctx=cv.getContext('2d'), v=document.getElementById('v');
+let W=0,H=0,DPR=1, mirror=true, frameStyle=0, camOK=false, busy=false;
+function resize(){ DPR=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=W*DPR; cv.height=H*DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+addEventListener('resize',resize); resize();
+const kd=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const KUFI='"Noto Kufi Arabic","Noto Sans Arabic",sans-serif';
+const THEMES=[
+  {a:'#d8343a',b:'#fcf1e0',gold:'#e8b84a',band:'rgba(150,20,28,.88)',holly:true},
+  {a:'#7cc4ff',b:'#ffffff',gold:'#cfe8ff',band:'rgba(20,60,110,.86)',holly:false},
+  {a:'#e8b84a',b:'#1b1b1f',gold:'#f6d27a',band:'rgba(30,24,10,.88)',holly:true}];
+
+async function startCam(){
+  try{ const s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080},facingMode:'user'},audio:false}); v.srcObject=s; await v.play(); camOK=true; }
+  catch(e){ camOK=false; document.getElementById('nocam').style.display='grid'; }
+}
+
+/* ---------- sound ---------- */
+let ac=null; function unlock(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){} }
+function beep(f,d=.15,type='sine',v=.14,delay=0){ if(!ac) return; const t=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain(); o.type=type; o.frequency.value=f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.001,t+d); o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d+.03); }
+function bell(f,d=0){ beep(f,.55,'sine',.13,d); beep(f*2.76,.2,'sine',.035,d); }
+function shutter(){ if(!ac) return; const n=ac.sampleRate*.12, b=ac.createBuffer(1,n,ac.sampleRate), d=b.getChannelData(0); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3); const s=ac.createBufferSource(), g=ac.createGain(); g.gain.value=.5; s.buffer=b; s.connect(g).connect(ac.destination); s.start(); }
+function hoho(){ [196,175,165].forEach((f,i)=>beep(f,.28,'sawtooth',.07,i*.28)); }
+function jingle(){ [659,659,659,0,659,659,659,0,659,784,523,587,659].forEach((f,i)=>{ if(f) bell(f,i*.14); }); }
+
+/* ---------- drawing helpers ---------- */
+function rrSub(c,x,y,w,h,r){ c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function rr(c,x,y,w,h,r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+function star(c,x,y,R,r){ c.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R; c.lineTo(x+q*Math.cos(a),y+q*Math.sin(a)); } c.closePath(); }
+
+function drawCamera(c,w,h){
+  c.fillStyle='#0b1626'; c.fillRect(0,0,w,h);
+  if(!camOK||v.readyState<2) return;
+  const vr=v.videoWidth/v.videoHeight, sr=w/h; let dw=w,dh=h,dx=0,dy=0;
+  if(vr>sr){ dw=h*vr; dx=(w-dw)/2; } else { dh=w/vr; dy=(h-dh)/2; }
+  c.save(); if(mirror){ c.translate(w,0); c.scale(-1,1); } c.drawImage(v,dx,dy,dw,dh); c.restore();
+  // gentle warm grade
+  c.fillStyle='rgba(255,200,140,.06)'; c.fillRect(0,0,w,h);
+}
+
+const SNOW=Array.from({length:120},()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,v:.02+Math.random()*.05,s:Math.random()*6}));
+function drawSnow(c,w,h,t,move){ c.fillStyle='#fff'; const k=Math.min(w,h)/900;
+  for(const f of SNOW){ if(move){ f.y+=f.v/60; if(f.y>1.02){ f.y=-.02; f.x=Math.random(); } } c.globalAlpha=.35+f.r*.2; c.beginPath(); c.arc((f.x+Math.sin(t/1500+f.s)*.01)*w,f.y*h,f.r*k*1.6,0,7); c.fill(); }
+  c.globalAlpha=1; }
+
+function holly(c,x,y,s,rot){ c.save(); c.translate(x,y); c.rotate(rot); c.fillStyle='#1f7a45';
+  for(const a of [-0.6,0.6]){ c.save(); c.rotate(a); c.beginPath(); c.ellipse(0,-s*.55,s*.22,s*.55,0,0,7); c.fill(); c.restore(); }
+  c.fillStyle='#d8343a'; [[-.12,-.05],[.12,-.05],[0,.12]].forEach(([a,b])=>{ c.beginPath(); c.arc(a*s,b*s,s*.13,0,7); c.fill(); }); c.restore(); }
+
+function drawFrame(c,w,h,t,theme){
+  const T=THEMES[theme], u=Math.min(w,h), bw=u*.045;
+  // candy-cane / striped border
+  c.save(); c.beginPath(); c.rect(0,0,w,h); rrSub(c,bw,bw,w-2*bw,h-2*bw,u*.03); c.clip('evenodd');
+  c.fillStyle=T.b; c.fillRect(0,0,w,h);
+  c.strokeStyle=T.a; c.lineWidth=bw*.55; for(let i=-h;i<w+h;i+=bw*1.4){ c.beginPath(); c.moveTo(i,0); c.lineTo(i+h,h); c.stroke(); }
+  c.restore();
+  c.strokeStyle=T.gold; c.lineWidth=u*.006; rr(c,bw,bw,w-2*bw,h-2*bw,u*.03); c.stroke();
+  // string lights along top
+  const n=Math.ceil(w/(u*.07)), LC=['#ff5a4f','#ffd166','#7bdc8f','#7cc4ff'];
+  c.strokeStyle='rgba(30,30,30,.7)'; c.lineWidth=u*.003; c.beginPath(); for(let i=0;i<=n;i++){ const x=i*w/n, y=bw*1.3+Math.sin(i*1.3)*u*.01; i?c.lineTo(x,y):c.moveTo(x,y); } c.stroke();
+  for(let i=0;i<n;i++){ const x=(i+.5)*w/n, y=bw*1.3+Math.sin((i+.5)*1.3)*u*.01+u*.012; c.save(); c.globalAlpha=.65+.35*Math.sin(t/300+i); c.shadowColor=LC[i%4]; c.shadowBlur=u*.02; c.fillStyle=LC[i%4]; c.beginPath(); c.ellipse(x,y,u*.007,u*.012,0,0,7); c.fill(); c.restore(); }
+  // corner holly
+  if(T.holly){ holly(c,bw*1.6,bw*1.6,u*.06,-.6); holly(c,w-bw*1.6,bw*1.6,u*.06,.6); holly(c,bw*1.6,h-bw*1.6,u*.06,-2.5); }
+  else { c.fillStyle='#fff'; [[bw*1.8,bw*1.8],[w-bw*1.8,bw*1.8],[bw*1.8,h-bw*1.8]].forEach(([x,y])=>{ c.save(); c.translate(x,y); c.rotate(t/3000); for(let k=0;k<6;k++){ c.rotate(Math.PI/3); c.fillRect(-u*.003,0,u*.006,u*.035); } c.restore(); }); }
+  // bottom banner
+  const bh=u*.1, by=h-bw-bh-u*.01; c.fillStyle=T.band; rr(c,w*.2,by,w*.6,bh,bh/2); c.fill(); c.strokeStyle=T.gold; c.lineWidth=u*.004; rr(c,w*.2,by,w*.6,bh,bh/2); c.stroke();
+  c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle'; c.direction='rtl';
+  c.font=`900 ${u*.04}px ${KUFI}`; c.fillText('کریسمس و سەری ساڵتان پیرۆز',w/2,by+bh*.4);
+  c.fillStyle=T.gold; c.font=`800 ${u*.022}px ${KUFI}`; c.fillText('بازاڕی کریسمسی ڤۆگ · ٢٠٢٦',w/2,by+bh*.8);
+  // little stars
+  c.fillStyle=T.gold; for(let i=0;i<6;i++){ const x=w*(.08+i*.035), y=h*.2+Math.sin(t/600+i)*u*.01; c.globalAlpha=.6+.4*Math.sin(t/400+i*2); star(c,x+w*.0,y+i*u*.05,u*.012,u*.005); c.fill(); } c.globalAlpha=1;
+}
+
+function drawSanta(c,x,y,s,t){
+  // x,y = feet centre; s = height in px
+  const k=s/100, wave=Math.sin(t/260)*.35, blink=(Math.floor(t/3200)%1===0 && (t%3200)<140);
+  c.save(); c.translate(x,y); c.scale(k,k);
+  // shadow
+  c.fillStyle='rgba(0,0,0,.25)'; c.beginPath(); c.ellipse(0,0,30,5,0,0,7); c.fill();
+  // boots + legs
+  c.fillStyle='#1b1b1f'; rr(c,-24,-12,20,12,4); c.fill(); rr(c,4,-12,20,12,4); c.fill();
+  c.fillStyle='#b8282e'; c.fillRect(-20,-32,15,22); c.fillRect(5,-32,15,22);
+  // coat body
+  c.fillStyle='#d8343a'; c.beginPath(); c.moveTo(-28,-30); c.quadraticCurveTo(-34,-62,-20,-78); c.lineTo(20,-78); c.quadraticCurveTo(34,-62,28,-30); c.closePath(); c.fill();
+  c.fillStyle='#fff'; rr(c,-30,-34,60,8,4); c.fill(); c.fillRect(-4,-78,8,44);
+  c.fillStyle='#1b1b1f'; c.fillRect(-29,-50,58,7); c.fillStyle='#f6d27a'; rr(c,-6,-51.5,12,10,2); c.fill(); c.fillStyle='#1b1b1f'; c.fillRect(-3,-48,6,4);
+  // left arm (resting)
+  c.fillStyle='#d8343a'; c.save(); c.translate(-22,-72); c.rotate(.35); rr(c,-6,0,12,30,6); c.fill(); c.fillStyle='#fff'; c.fillRect(-7,24,14,6); c.fillStyle='#1b1b1f'; c.beginPath(); c.arc(0,34,6,0,7); c.fill(); c.restore();
+  // right arm holding selfie stick, waving
+  c.save(); c.translate(22,-72); c.rotate(-2.2+wave*.4); c.fillStyle='#d8343a'; rr(c,-6,0,12,30,6); c.fill(); c.fillStyle='#fff'; c.fillRect(-7,24,14,6); c.fillStyle='#1b1b1f'; c.beginPath(); c.arc(0,34,6,0,7); c.fill();
+    c.strokeStyle='#9aa3ad'; c.lineWidth=2.4; c.beginPath(); c.moveTo(0,36); c.lineTo(0,66); c.stroke();
+    c.save(); c.translate(0,70); c.rotate(Math.PI/2); c.fillStyle='#1b1b1f'; rr(c,-7,-12,14,24,3); c.fill(); c.fillStyle='#4aa3ff'; rr(c,-5.5,-10,11,20,2); c.fill(); c.restore();
+  c.restore();
+  // head
+  c.fillStyle='#f2c29b'; c.beginPath(); c.arc(0,-90,13,0,7); c.fill();
+  // beard
+  c.fillStyle='#fff'; c.beginPath(); c.moveTo(-14,-92); c.quadraticCurveTo(-18,-66,0,-60); c.quadraticCurveTo(18,-66,14,-92); c.quadraticCurveTo(0,-82,-14,-92); c.fill();
+  c.beginPath(); c.ellipse(-5,-85,6,3,0,0,7); c.ellipse(5,-85,6,3,0,0,7); c.fill();
+  c.fillStyle='#e8826e'; c.beginPath(); c.arc(0,-88,2.8,0,7); c.fill(); c.beginPath(); c.arc(-8,-89,2.3,0,7); c.arc(8,-89,2.3,0,7); c.globalAlpha=.4; c.fill(); c.globalAlpha=1;
+  c.fillStyle='#2b1b10'; if(blink){ c.fillRect(-7,-93,5,1.4); c.fillRect(2,-93,5,1.4); } else { c.beginPath(); c.arc(-4.5,-93,1.7,0,7); c.arc(4.5,-93,1.7,0,7); c.fill(); }
+  c.fillStyle='#fff'; c.beginPath(); c.ellipse(-5,-97,3.5,1.2,-.2,0,7); c.ellipse(5,-97,3.5,1.2,.2,0,7); c.fill();
+  // hat
+  c.fillStyle='#d8343a'; c.beginPath(); c.moveTo(-13,-100); c.quadraticCurveTo(-6,-122,14,-118); c.quadraticCurveTo(24,-114,22,-104); c.lineTo(13,-100); c.closePath(); c.fill();
+  c.fillStyle='#fff'; rr(c,-15,-104,30,7,3.5); c.fill(); c.beginPath(); c.arc(23,-103,4.5,0,7); c.fill();
+  c.restore();
+}
+
+function speech(c,rx,y,u,t,text){ c.font=`900 ${u*.032}px ${KUFI}`; const w=c.measureText(text).width+u*.07, h=u*.09, x=rx-w/2; c.save(); c.translate(x,y+Math.sin(t/500)*u*.005);
+  c.fillStyle='rgba(255,255,255,.95)'; rr(c,-w/2,-h/2,w,h,h/2); c.fill(); c.beginPath(); c.moveTo(w*.3,h*.2); c.lineTo(w*.5+u*.02,h*.75); c.lineTo(w*.38,h*.45); c.fill();
+  c.fillStyle='#b8282e'; c.font=`900 ${u*.032}px ${KUFI}`; c.textAlign='center'; c.textBaseline='middle'; c.direction='rtl'; c.fillText(text,0,0); c.restore(); }
+
+function guide(c,w,h,t){ const u=Math.min(w,h); c.save(); c.setLineDash([u*.02,u*.015]); c.lineDashOffset=-t/40; c.strokeStyle='rgba(255,255,255,.7)'; c.lineWidth=u*.005; const gw=Math.min(w*.44,w-sh0(w,h)*.9-w*.12); rr(c,w*.12+ (w*.44-gw)*0,h*.16,gw,h*.62,u*.03); c.stroke(); c.setLineDash([]);
+  const gx=w*.12+gw/2; c.fillStyle='rgba(11,22,38,.65)'; const tw=u*.42; rr(c,gx-tw/2,h*.16-u*.035,tw,u*.07,u*.035); c.fill();
+  c.fillStyle='#fff'; c.font=`800 ${u*.028}px ${KUFI}`; c.textAlign='center'; c.textBaseline='middle'; c.direction='rtl'; c.fillText('🙋 بچنە ناو چوارچێوەکە',gx,h*.16); c.restore(); }
+const sh0=(w,h)=>Math.min(h*.62,w*.62);
+
+function compose(c,w,h,t,live){
+  drawCamera(c,w,h); drawSnow(c,w,h,t,live);
+  const u=Math.min(w,h), sh=Math.min(h*.62,w*.62), sx=Math.min(w*.79,w-sh*.42);
+  drawSanta(c,sx,h*.84,sh,t);
+  if(live){ speech(c,sx-sh*.16,h*.84-sh*1.02,u,t,'هۆ هۆ هۆ! وەرە سێلفی! 🎄'); guide(c,w,h,t); }
+  drawFrame(c,w,h,t,frameStyle);
+}
+
+/* ---------- loop ---------- */
+function loop(now){ compose(ctx,W,H,now,!busy||document.getElementById('count').style.display==='grid'); requestAnimationFrame(loop); }
+
+/* ---------- capture ---------- */
+const countEl=document.getElementById('count'), flashEl=document.getElementById('flash'), result=document.getElementById('result');
+let autoT=null, lastURL=null;
+function takeSelfie(){ if(busy) return; unlock(); busy=true; hoho(); let n=3; countEl.style.display='grid'; countEl.textContent=kd(n); beep(880,.1,'square',.06);
+  const iv=setInterval(()=>{ n--; if(n>0){ countEl.textContent=kd(n); beep(880,.1,'square',.06); } else { clearInterval(iv); countEl.style.display='none'; snap(); } },900); }
+function snap(){ shutter(); flashEl.style.transition='none'; flashEl.style.opacity=1; requestAnimationFrame(()=>{ flashEl.style.transition='opacity .6s'; flashEl.style.opacity=0; });
+  const ow=1920, oh=Math.round(1920*H/W), oc=document.createElement('canvas'); oc.width=ow; oc.height=oh; const c2=oc.getContext('2d');
+  compose(c2,ow,oh,performance.now(),false);
+  // date stamp
+  const d=new Date(), u=Math.min(ow,oh); c2.fillStyle='rgba(255,255,255,.85)'; c2.font=`800 ${u*.022}px ${KUFI}`; c2.textAlign='left'; c2.direction='ltr';
+  c2.fillText(kd(d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()),u*.08,u*.13);
+  oc.toBlob(b=>{ if(lastURL) URL.revokeObjectURL(lastURL); lastURL=URL.createObjectURL(b); document.getElementById('photo').src=lastURL; setTimeout(()=>{ result.classList.add('on'); jingle(); startAuto(); },500); },'image/jpeg',.92); }
+function startAuto(){ let s=40; const el=document.getElementById('auto'); clearInterval(autoT); el.textContent='دوای '+kd(s)+' چرکە دەگەڕێتەوە'; autoT=setInterval(()=>{ s--; el.textContent='دوای '+kd(s)+' چرکە دەگەڕێتەوە'; if(s<=0) closeResult(); },1000); }
+function closeResult(){ clearInterval(autoT); result.classList.remove('on'); busy=false; }
+document.getElementById('shoot').onclick=takeSelfie;
+document.getElementById('again').onclick=()=>{ closeResult(); };
+document.getElementById('save').onclick=()=>{ if(!lastURL) return; const a=document.createElement('a'); const d=new Date(); a.href=lastURL; a.download=`santa-selfie-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}${String(d.getSeconds()).padStart(2,'0')}.jpg`; document.body.appendChild(a); a.click(); a.remove(); bell(1319); startAuto(); };
+document.querySelectorAll('#frames button').forEach(b=>b.onclick=()=>{ frameStyle=+b.dataset.f; document.querySelectorAll('#frames button').forEach(x=>x.classList.toggle('on',x===b)); unlock(); bell(988); });
+addEventListener('keydown',e=>{ const k=e.key.toLowerCase(); if(k==='f'){ document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{}); } else if(k==='m') mirror=!mirror; else if(k===' '){ e.preventDefault(); result.classList.contains('on')?closeResult():takeSelfie(); } });
+document.addEventListener('pointerdown',unlock);
+window.__selfie={ takeSelfie, get busy(){ return busy; } };
+startCam(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
