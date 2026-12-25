@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>سێلفی لەگەڵ بابانۆئێل — بازاڕی کریسمسی ڤۆگ</title>
+<title>سێلفی لەگەڵ بابانۆئێل</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@700;800;900&family=Noto+Sans+Arabic:wght@600;700;800&display=swap" rel="stylesheet">
@@ -118,8 +118,7 @@ function drawFrame(c,w,h,t,theme){
   // bottom banner
   const bh=u*.1, by=h-bw-bh-u*.01, bx0=w>h?w*.06:w*.08, bww=w>h?w*.5:w*.84, bcx=bx0+bww/2; c.fillStyle=T.band; rr(c,bx0,by,bww,bh,bh/2); c.fill(); c.strokeStyle=T.gold; c.lineWidth=u*.004; rr(c,bx0,by,bww,bh,bh/2); c.stroke();
   c.fillStyle='#fff'; c.textAlign='center'; c.textBaseline='middle'; c.direction='rtl';
-  c.font=`900 ${u*.04}px ${KUFI}`; c.fillText('کریسمس و سەری ساڵتان پیرۆز',bcx,by+bh*.4);
-  c.fillStyle=T.gold; c.font=`800 ${u*.022}px ${KUFI}`; c.fillText('بازاڕی کریسمسی ڤۆگ · ٢٠٢٦',bcx,by+bh*.8);
+  c.font=`900 ${u*.042}px ${KUFI}`; c.fillText('کریسمس و سەری ساڵتان پیرۆز',bcx,by+bh*.52);
   // little stars
   c.fillStyle=T.gold; for(let i=0;i<6;i++){ const x=w*(.08+i*.035), y=h*.2+Math.sin(t/600+i)*u*.01; c.globalAlpha=.6+.4*Math.sin(t/400+i*2); star(c,x+w*.0,y+i*u*.05,u*.012,u*.005); c.fill(); } c.globalAlpha=1;
 }
